@@ -51,7 +51,11 @@ export function image(value, alt, loading = 'lazy') {
 
 export function posterArt(film, large = false) {
   const picture = image(film.poster, '', large ? 'eager' : 'lazy');
-  return el('span', { class: 'poster', 'aria-hidden': 'true' }, picture);
+  const poster = el('span', { class: 'poster', 'aria-hidden': 'true' }, picture);
+  if (Number.isFinite(film.posterAspect) && film.posterAspect >= .4 && film.posterAspect <= 1.3) {
+    poster.style.aspectRatio = String(film.posterAspect);
+  }
+  return poster;
 }
 
 export function duration(minutes) {
@@ -86,7 +90,14 @@ function checkLibrary(data) {
 }
 
 export async function loadLibrary() {
-  const response = await fetch('collection.json', { cache: 'no-store' });
+  const [response, layoutResponse] = await Promise.all([fetch('collection.json'), fetch('shelf-layout.json')]);
   if (!response.ok) throw new Error(`The collection could not be loaded (HTTP ${response.status}).`);
-  return checkLibrary(await response.json());
+  if (!layoutResponse.ok) throw new Error('The shelf layout could not be loaded.');
+  const data = checkLibrary(await response.json());
+  const layout = await layoutResponse.json();
+  if (!Number.isInteger(layout.standardCasesPerShelf) || layout.standardCasesPerShelf < 1 ||
+      layout.standardCasesPerShelf > 50 || !Array.isArray(layout.breakAfter) ||
+      layout.breakAfter.some(id => typeof id !== 'string')) throw new Error('The shelf layout has an invalid format.');
+  data.shelfLayout = layout;
+  return data;
 }

@@ -1,0 +1,9 @@
+{
+  "standardCasesPerShelf": 11,
+  "breakAfter": [
+    "media-036",
+    "media-002",
+    "media-066"
+  ],
+  "columns": 2
+}
