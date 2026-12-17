@@ -192,6 +192,7 @@ function renderShelves() {
   if (!library) return;
   const focusId = document.activeElement?.matches('.spine') ? document.activeElement.id : null;
   const metrics = shelfMetrics();
+  const mobile = matchMedia('(max-width: 599px)').matches;
   lastShelfWidth = shelves.clientWidth;
   // Each bay mirrors a shelf that holds eleven standard 14 mm cases.
   // Touch-target spacing affects mobile packing, never the artwork's proportions.
@@ -228,7 +229,7 @@ function renderShelves() {
     let row = [], used = 0;
     for (const i of indices) {
       const width = Math.max(metrics.target, caseWidth(visible[i], metrics));
-      if (row.length && used + width + 2 > available + .01) {
+      if (!mobile && row.length && used + width + 2 > available + .01) {
         parts.push(row); row = []; used = 0;
       }
       used += width + (row.length ? 2 : 0);
@@ -250,6 +251,7 @@ function renderShelves() {
   }
   // Keep both bays the same width; spare room is shared between cases in CSS.
   columnWidths.fill(Math.max(...columnWidths));
+  if (mobile) columnWidths.fill(Math.floor(bayWidth));
   const rowElements = shelfRows.map((indices, rowIndex) => {
     const row = el('section', { class: 'shelf-row', 'aria-label': `Shelf ${labels[rowIndex].number}${labels[rowIndex].total > 1 ? `, part ${labels[rowIndex].part} of ${labels[rowIndex].total}` : ''}` },
       el('div', { class: 'shelf-row-label' },

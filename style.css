@@ -1206,3 +1206,28 @@ dialog::backdrop {
   display:none;
   height:0;
 }
+
+/* Keep physical shelves intact on phones, with sideways browsing when needed. */
+@media(max-width:599px) {
+  .topbar { height:64px; }
+  .intro { padding:24px 0 20px; }
+  .intro .eyebrow { margin-bottom:10px; }
+  h1 { font-size:34px; }
+  .intro-copy { margin-top:10px; }
+  .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:20px; }
+  .stats>div { flex-direction:column; align-items:flex-start; gap:3px; }
+  .stats>div+div { padding-left:12px; }
+  .stats strong { font-size:25px; }
+  .stats span { max-width:none; font-size:7px; letter-spacing:.6px; line-height:1.4; }
+  .shelf-toolbar { flex-wrap:wrap; padding:8px 0; }
+  .shelf-caption { flex-shrink:0; }
+  .selects { margin-left:auto; }
+  .shelves { width:100%; max-width:none; --case-height:280px; --cap-height:24px; --minimum-target:28px; }
+  .cabinet-frame { min-width:0; box-sizing:border-box; }
+  .spine-row { overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#626456 #151710; height:calc(var(--case-height) + 10px); padding-bottom:10px; }
+  .spine-row>li { height:var(--case-height); }
+  .spine-row-label { font-size:8px; letter-spacing:1px; }
+  .shelf-ledge { height:12px; }
+  .spine:focus-visible { outline-offset:-2px; }
+  .dialog-close { width:44px; height:44px; }
+}

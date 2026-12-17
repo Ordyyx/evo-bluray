@@ -1,6 +1,6 @@
 # Evo — On the shelf
 
-A physical Blu-ray collection for the web. Browse coloured disc spines, select a title to reveal its cover, and explore the collection or wishlist. Shelf bays hold approximately eleven standard 14 mm cases, and regroup to fit phones, tablets and desktops. Scanned spines determine their own widths from the image proportions; scans are displayed without stretching or cropping. Mobile keeps the artwork slim inside a larger touch target. The collection includes 156 owned titles across 108 physical cases and 31 wishlist entries. Title logos are cached locally from Apple TV; the remaining spines use readable typography.
+A physical Blu-ray collection for the web. Browse coloured disc spines, select a title to reveal its cover, and explore the collection or wishlist. Shelf bays hold approximately eleven standard 14 mm cases, and regroup to fit phones, tablets and desktops. Scanned spines determine their own widths from the image proportions; scans are displayed without stretching or cropping. On phones, each physical shelf stays together in a compact row that scrolls sideways when needed. The collection includes 156 owned titles across 108 physical cases and 31 wishlist entries. Title logos are cached locally from Apple TV; the remaining spines use readable typography.
 
 ## Preview
 
@@ -18,7 +18,7 @@ Open http://127.0.0.1:8765. Use a local server rather than opening `index.html` 
 - Search by title, year, genre, franchise, box set, edition or format. Combine search with the format and genre filters.
 - Switch between collection and wishlist. Sort by physical shelf order, title, release year, recent additions or runtime.
 - On a keyboard, Tab to a spine and press Enter. Arrow keys move between spines; left/right in the cover panel move between the filtered films. Escape closes the panel and returns focus to the selected spine.
-- Mobile uses fewer spines per shelf with touch targets at least 44 pixels wide. No hover interaction is required.
+- Mobile keeps each physical shelf in one row, with at least 28-pixel-wide spine buttons and sideways scrolling on narrow screens. No hover interaction is required.
 
 ## Edit the collection
 
@@ -94,7 +94,7 @@ Double-click **Cover Studio.command** to open the local scanning workbench. It w
 
 ### Match your physical shelves
 
-`shelf-layout.json` sets the standard capacity (currently eleven 14 mm cases) and two columns, read left to right then down. Its `breakAfter` list records film IDs that end a physical shelf: `media-036` makes Clueless the final title on shelf 1; `media-002` makes A Dog’s Purpose the final title on shelf 2; `media-066` makes The Fox and the Hound the final title on shelf 3. Add further end-of-shelf IDs as you map the collection. These explicit breaks apply in collection shelf order. Mobile can split one physical shelf across multiple rows, labelled with the same shelf number and a part indicator.
+`shelf-layout.json` sets the standard capacity (currently eleven 14 mm cases) and two columns, read left to right then down. Its `breakAfter` list records film IDs that end a physical shelf: `media-036` makes Clueless the final title on shelf 1; `media-002` makes A Dog’s Purpose the final title on shelf 2; `media-066` makes The Fox and the Hound the final title on shelf 3. Add further end-of-shelf IDs as you map the collection. These explicit breaks apply in collection shelf order. Phones keep each physical shelf together in a single scrollable row.
 
 ### Multiple movies in one case
 
