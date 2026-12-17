@@ -82,3 +82,10 @@ The box spine uses its actual proportions at full height, with no blue or black 
 ## Choose the last case on each shelf
 
 Open **Choose where each shelf ends** in Cover Studio or the local collection. Select the last case on shelves 1, 2, 3 and so on (left to right, then down). Add the next shelf as needed, and press **Save shelf layout**. Collections appear as one case. Changes update `shelf-layout.json` with a local backup and appear in the local collection automatically. Publishing the edited layout to the public site still requires a GitHub push.
+
+
+## Add a movie with metadata
+
+Open **Add a movie** in Cover Studio or the shelf editor. Search Apple TV by title, select the matching movie/year, review the editable details, choose Blu-ray or 4K and the packaging, then choose which existing case it goes after. Press **Add to collection**. Cover artwork and coloured Apple logos are cached as WebP where available. Missing artwork can be replaced with scans later. Wishlist matches move into the owned collection; existing owned movies are rejected to prevent duplicates. Shelf-end IDs are preserved, and collection order is updated without moving any other cases relative to one another. Original scans and existing artwork are kept. These edits update the local collection; publishing requires a GitHub push.
+
+Apple metadata is retrieved from its public UK catalogue without an API key. Availability can change, and some release dates differ by edition or storefront, so review the year before adding. IMDb scores are not supplied by this lookup.

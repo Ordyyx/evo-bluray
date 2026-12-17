@@ -324,6 +324,12 @@ new ResizeObserver(() => {
 function applyLibrary(data) {
   library = data;
   shelfEntries = buildShelfEntries(data.films);
+  if (lastPage) {
+    const selectedGenre = genre.value;
+    const names = [...new Set(shelfEntries.filter(film => film.status === (lastPage === 'wishlist' ? 'wishlist' : 'owned')).flatMap(film => film.genres))].sort();
+    genre.replaceChildren(el('option', { value: '' }, 'All genres'), ...names.map(name => el('option', { value: name }, name)));
+    genre.value = names.includes(selectedGenre) ? selectedGenre : '';
+  }
   byId('owned-count').textContent = data.films.filter(film => film.status === 'owned' && !film.filmIds?.length).length;
   byId('wish-count').textContent = data.films.filter(film => film.status === 'wishlist' && !film.filmIds?.length).length;
   render();
@@ -332,6 +338,9 @@ if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
   const editorLink = byId('edit-shelves');
   editorLink.hidden = false;
   editorLink.href = `http://${location.hostname}:8787/shelves`;
+  const movieLink = byId('add-movie-link');
+  movieLink.hidden = false;
+  movieLink.href = `http://${location.hostname}:8787/movies`;
 }
 loadLibrary().then(data => {
   applyLibrary(data);

@@ -17,6 +17,7 @@ from flask import Flask, abort, jsonify, request, send_file, send_from_directory
 from PIL import Image
 from werkzeug.exceptions import HTTPException
 from imaging import detect, read_image, rectify, split_insert, web_image
+from catalog import search_movies, movie_details, metadata, cache_artwork
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / 'scanner' / '.local'
@@ -140,6 +141,79 @@ def shelf_cases():
 @app.get('/shelves')
 def shelf_editor():
     return send_from_directory(app.static_folder, 'shelves.html')
+
+
+@app.get('/movies')
+def movie_editor():
+    return send_from_directory(app.static_folder, 'movies.html')
+
+
+@app.post('/api/movie-search')
+def find_movies():
+    return jsonify(results=search_movies(request.json.get('query')))
+
+
+@app.post('/api/movie-details')
+def get_movie_details():
+    return jsonify(movie=metadata(movie_details(request.json.get('id'))))
+
+
+@app.post('/api/movies')
+def add_movie():
+    payload = request.json
+    ident = payload.get('id')
+    content = movie_details(ident)
+    details = metadata(content)
+    for key, limit in [('title',250), ('ukRating',30), ('overview',10000)]:
+        value = payload.get(key, details[key])
+        if not isinstance(value, str) or len(value) > limit or (key == 'title' and not value.strip()):
+            raise ValueError('Check the movie title, certificate and synopsis.')
+        details[key] = value.strip()
+    for key, low, high in [('year',1870,2100), ('runtime',1,1000)]:
+        value = payload.get(key, details[key])
+        if value is not None and (type(value) is not int or not low <= value <= high):
+            raise ValueError('Check the release year and runtime.')
+        details[key] = value
+    genres = payload.get('genres', details['genres'])
+    if not isinstance(genres,list) or len(genres)>15 or any(not isinstance(g,str) or not 1 <= len(g.strip()) <= 50 for g in genres):
+        raise ValueError('Enter genres separated by commas.')
+    details['genres'] = list(dict.fromkeys(g.strip() for g in genres))
+    format_name = payload.get('format','Blu-ray')
+    packaging = payload.get('packaging','standard')
+    if format_name not in ('Blu-ray','4K UHD') or packaging not in ('standard','steelbook','cardboard'):
+        raise ValueError('Choose the disc format and packaging.')
+    with LOCK:
+        path = ROOT / 'collection.json'
+        data = json.loads(path.read_text())
+        existing = next((f for f in data['films'] if not f.get('filmIds') and (f.get('catalogId') == ident or ident in f.get('artworkSource','') or (f['title'].casefold() == details['title'].casefold() and f.get('year') == details['year']))),None)
+        if existing and existing.get('status') == 'owned':
+            raise ValueError('This movie is already in your collection, possibly inside a collection case.')
+        cases = shelf_cases()
+        after = payload.get('after')
+        if not isinstance(after,str) or (after and not any(case['id'] == after for case in cases)):
+            raise ValueError('Choose an existing case to place the movie after, or the start of the collection.')
+        film = dict(existing) if existing else dict(id='movie-' + secrets.token_hex(6), poster='', logo='', spineColor='#303b3a', franchise='', boxSet='', edition='')
+        film.update(details, type='Film', catalogId=ident, status='owned', formats=[format_name], addedAt=datetime.now(timezone.utc).isoformat())
+        film.pop('caseType',None)
+        if packaging != 'standard': film['caseType'] = packaging
+        if packaging == 'cardboard': film['spineFullHeight'] = True
+        else: film.pop('spineFullHeight',None)
+        warnings = cache_artwork(ROOT, film, content)
+        if existing:
+            data['films'][data['films'].index(existing)] = film
+        else:
+            data['films'].append(film)
+        order = [case['id'] for case in cases]
+        order.insert(order.index(after)+1 if after else 0,film['id'])
+        positions = {case_id:index+1 for index,case_id in enumerate(order)}
+        for item in data['films']:
+            if item['id'] in positions: item['shelfOrder'] = positions[item['id']]
+        backup = BACKUPS / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + secrets.token_hex(4) + '-collection.json')
+        shutil.copy2(path,backup)
+        temporary = path.with_suffix('.json.tmp')
+        temporary.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+        os.replace(temporary,path)
+    return jsonify(ok=True, title=film['title'], id=film['id'], warnings=warnings)
 
 
 @app.get('/api/shelf-layout')

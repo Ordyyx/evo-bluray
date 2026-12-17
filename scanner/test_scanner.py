@@ -268,5 +268,37 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(len(backups),1)
         self.assertEqual(backups[0].read_bytes(),original)
 
+    def test_add_movie_after_a_collection_and_promote_wishlist_without_duplicates(self):
+        collection=self.root/'collection.json'
+        data=json.loads(collection.read_text())
+        data['films'] += [dict(id='box',title='Box',status='owned',filmIds=['example'],shelfOrder=1),dict(id='next',title='Next',status='owned',shelfOrder=2)]
+        collection.write_text(json.dumps(data)); before=collection.read_bytes()
+        content=dict(title='New film',releaseDate=946684800000,duration=7200,genres=[{'name':'Drama'}],rating={'displayName':'15'},description='A test film.',url='https://tv.apple.com/gb/movie/new/umc.cmc.test123')
+        with patch.object(studio,'movie_details',return_value=content),patch.object(studio,'cache_artwork',return_value=[]) as artwork:
+            response=self.client.post('/api/movies',json={'id':'umc.cmc.test123','after':'example'},headers=self.headers)
+            self.assertEqual(response.status_code,400)
+            self.assertEqual(collection.read_bytes(),before)
+            response=self.client.post('/api/movies',json={'id':'umc.cmc.test123','after':'box','year':2001,'format':'4K UHD','packaging':'cardboard'},headers=self.headers)
+            self.assertEqual(response.status_code,200,response.get_json())
+            ident=response.get_json()['id']
+            self.assertEqual([f['id'] for f in studio.shelf_cases()],['box',ident,'next'])
+            film=next(f for f in json.loads(collection.read_text())['films'] if f['id']==ident)
+            self.assertEqual(film['year'],2001)
+            self.assertEqual(film['runtime'],120)
+            self.assertEqual(film['formats'],['4K UHD'])
+            self.assertTrue(film['spineFullHeight'])
+            self.assertEqual(self.client.post('/api/movies',json={'id':'umc.cmc.test123','after':'box'},headers=self.headers).status_code,400)
+            self.assertEqual(artwork.call_count,1)
+            data=json.loads(collection.read_text())
+            data['films'].append(dict(id='wish',title='New wishlist film',year=2000,status='wishlist',poster='assets/existing.webp',catalogId='umc.cmc.wish123'))
+            collection.write_text(json.dumps(data))
+            response=self.client.post('/api/movies',json={'id':'umc.cmc.wish123','after':''},headers=self.headers)
+            self.assertEqual(response.status_code,200,response.get_json())
+            self.assertEqual(response.get_json()['id'],'wish')
+            self.assertEqual(studio.shelf_cases()[0]['id'],'wish')
+            films=json.loads(collection.read_text())['films']
+            self.assertEqual(len([f for f in films if f['id']=='wish']),1)
+            self.assertEqual(next(f for f in films if f['id']=='wish')['poster'],'assets/existing.webp')
+
 
 if __name__=='__main__':unittest.main()
