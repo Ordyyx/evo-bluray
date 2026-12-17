@@ -1,5 +1,5 @@
 import { el, icon, posterArt, duration, formatBadges, image, loadLibrary } from './shared.js?v=case-tops-1';
-import { buildShelfEntries, matchesEntry, caseWidthFor } from './shelf-model.mjs?v=case-tops-1';
+import { buildShelfEntries, matchesEntry, caseWidthFor } from './shelf-model.mjs?v=full-spine-1';
 
 const byId = id => document.getElementById(id);
 const search = byId('search');
@@ -144,6 +144,7 @@ function spine(film, index, metrics) {
   // Collection-derived colours stay useful even when a title has no logo.
   button.style.setProperty('--spine-color', /^#[0-9a-f]{6}$/i.test(film.spineColor) ? film.spineColor : '#303b3a');
   const width = caseWidth(film, metrics);
+  button.classList.toggle('full-height-spine', Boolean(film.spineFullHeight));
   button.style.setProperty('--case-width', `${width}px`);
   button.style.setProperty('--target-width', `${Math.max(metrics.target, width)}px`);
   const scanned = film.caseType === 'steelbook' && film.spineSource !== 'closed-case' ? null : image(film.spine, '');

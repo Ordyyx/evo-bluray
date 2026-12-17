@@ -36,5 +36,5 @@ export function caseWidthFor(entry, metrics, measuredRatio) {
   }
   const supplied = entry.spineAspect;
   const ratio = measuredRatio || (Number.isFinite(supplied) && supplied > .005 && supplied < 1 ? supplied : 14 / 149);
-  return (metrics.height - metrics.cap) * ratio;
+  return (metrics.height - (entry.spineFullHeight ? 0 : metrics.cap)) * ratio;
 }

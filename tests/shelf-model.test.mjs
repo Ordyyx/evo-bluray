@@ -54,3 +54,12 @@ test('paper-insert spines still follow the actual artwork proportions', async ()
   assert.equal(caseWidthFor({}, {height:276,cap:24}, .09),252*.09);
   assert.equal(caseWidthFor({}, {height:250,cap:22}, .09),228*.09);
 });
+
+test('Harry Potter artwork covers the complete case without changing its proportions', async () => {
+  const {caseWidthFor}=await import('../shelf-model.mjs');
+  const entry=entries.find(entry=>entry.id==='harry-potter-8-film-collection');
+  assert.equal(entry.spineFullHeight,true);
+  assert.ok(entry.formats.includes('4K UHD'));
+  assert.equal(caseWidthFor(entry,{height:276,cap:24},.2),276*.2);
+  assert.equal(caseWidthFor(entry,{height:280,cap:24},.2),280*.2);
+});

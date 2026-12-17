@@ -1206,6 +1206,13 @@ dialog::backdrop {
   display:none;
   height:0;
 }
+.full-height-spine .spine-cap {
+  display:none;
+  height:0;
+}
+.full-height-spine .spine-case:after {
+  top:2px;
+}
 
 /* Keep physical shelves intact on phones, with sideways browsing when needed. */
 @media(max-width:599px) {
