@@ -2270,11 +2270,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt11655566.webp",
+      "poster": "assets/scans/ec3472ac0c457f94/cover.webp",
       "imdbRating": 6.7,
       "spineColor": "#32272c",
       "logo": "assets/logos/media-123.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/lilo--stitch/umc.cmc.3zbigg07xzhmyf3h7uvkdsaua"
+      "artworkSource": "https://tv.apple.com/gb/movie/lilo--stitch/umc.cmc.3zbigg07xzhmyf3h7uvkdsaua",
+      "posterAspect": 0.866929,
+      "spine": "assets/scans/ec3472ac0c457f94/spine.webp",
+      "backCover": "assets/scans/ec3472ac0c457f94/back.webp",
+      "wraparound": "assets/scans/ec3472ac0c457f94/wrap.webp",
+      "coverSource": "Scanned physical insert",
+      "spineAspect": 0.07363636363636364,
+      "spineSource": "insert"
     },
     {
       "id": "media-124",
@@ -2295,8 +2302,15 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt14271498.webp",
-      "spineColor": "#631039"
+      "poster": "assets/scans/e832c1179d5e43ca/cover.webp",
+      "spineColor": "#631039",
+      "posterAspect": 0.853371,
+      "spine": "assets/scans/e832c1179d5e43ca/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/e832c1179d5e43ca/back.webp",
+      "wraparound": "assets/scans/e832c1179d5e43ca/wrap.webp",
+      "spineAspect": 0.09181818181818181,
+      "spineSource": "insert"
     },
     {
       "id": "media-125",
@@ -2319,11 +2333,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt0795421.webp",
+      "poster": "assets/scans/4174912c800d004d/cover.webp",
       "imdbRating": 6.5,
       "spineColor": "#624b4e",
       "logo": "assets/logos/media-125.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/mamma-mia/umc.cmc.6svjiemf03726764bsl038sfp"
+      "artworkSource": "https://tv.apple.com/gb/movie/mamma-mia/umc.cmc.6svjiemf03726764bsl038sfp",
+      "posterAspect": 0.864198,
+      "spine": "assets/scans/4174912c800d004d/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/4174912c800d004d/back.webp",
+      "wraparound": "assets/scans/4174912c800d004d/wrap.webp",
+      "spineAspect": 0.07,
+      "spineSource": "insert"
     },
     {
       "id": "media-073",
@@ -2346,11 +2367,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1790864.webp",
+      "poster": "assets/scans/c36646d52457488c/cover.webp",
       "imdbRating": 6.8,
       "spineColor": "#1b1f1c",
       "logo": "assets/logos/media-073.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/the-maze-runner/umc.cmc.4ljr4z86mfhtbdouv5ml5h693"
+      "artworkSource": "https://tv.apple.com/gb/movie/the-maze-runner/umc.cmc.4ljr4z86mfhtbdouv5ml5h693",
+      "posterAspect": 0.864986,
+      "spine": "assets/scans/c36646d52457488c/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/c36646d52457488c/back.webp",
+      "wraparound": "assets/scans/c36646d52457488c/wrap.webp",
+      "spineAspect": 0.08818181818181818,
+      "spineSource": "insert"
     },
     {
       "id": "media-127",
@@ -2371,11 +2399,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt0377092.webp",
+      "poster": "assets/scans/f58a9bfc4fe8eda4/cover.webp",
       "imdbRating": 7.1,
       "spineColor": "#512d45",
       "logo": "assets/logos/media-127.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/mean-girls/umc.cmc.1jd9t7iyrhdoyso79puncvc1i"
+      "artworkSource": "https://tv.apple.com/gb/movie/mean-girls/umc.cmc.1jd9t7iyrhdoyso79puncvc1i",
+      "posterAspect": 0.864607,
+      "spine": "assets/scans/f58a9bfc4fe8eda4/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/f58a9bfc4fe8eda4/back.webp",
+      "wraparound": "assets/scans/f58a9bfc4fe8eda4/wrap.webp",
+      "spineAspect": 0.09818181818181818,
+      "spineSource": "insert"
     },
     {
       "id": "media-128",
@@ -2397,11 +2432,18 @@
       "edition": "Director’s Cut",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt8772262.webp",
+      "poster": "assets/scans/f339ac90d2dfb7b2/cover.webp",
       "imdbRating": 7.1,
       "spineColor": "#694728",
       "logo": "assets/logos/media-128.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/midsommar/umc.cmc.3btmmnmdi8cci3gb2qupxli8o"
+      "artworkSource": "https://tv.apple.com/gb/movie/midsommar/umc.cmc.3btmmnmdi8cci3gb2qupxli8o",
+      "posterAspect": 0.865546,
+      "spine": "assets/scans/f339ac90d2dfb7b2/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/f339ac90d2dfb7b2/back.webp",
+      "wraparound": "assets/scans/f339ac90d2dfb7b2/wrap.webp",
+      "spineAspect": 0.09454545454545454,
+      "spineSource": "insert"
     },
     {
       "id": "media-129",
@@ -2422,11 +2464,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt3531824.webp",
+      "poster": "assets/scans/2dfcac499042a927/cover.webp",
       "imdbRating": 6.5,
       "spineColor": "#1a1048",
       "logo": "assets/logos/media-129.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/nerve/umc.cmc.40bble6int3pkrpbz3l2fpd6j"
+      "artworkSource": "https://tv.apple.com/gb/movie/nerve/umc.cmc.40bble6int3pkrpbz3l2fpd6j",
+      "posterAspect": 0.85432,
+      "spine": "assets/scans/2dfcac499042a927/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/2dfcac499042a927/back.webp",
+      "wraparound": "assets/scans/2dfcac499042a927/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-130",
@@ -2448,11 +2497,18 @@
       "edition": "Theatrical Cut",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1670345.webp",
+      "poster": "assets/scans/c6ee1f7d62f0e3ce/cover.webp",
       "imdbRating": 7.2,
       "spineColor": "#424141",
       "logo": "assets/logos/media-130.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/now-you-see-me/umc.cmc.4t7surc7ix0gcj4pk70ss5l1t"
+      "artworkSource": "https://tv.apple.com/gb/movie/now-you-see-me/umc.cmc.4t7surc7ix0gcj4pk70ss5l1t",
+      "posterAspect": 0.863382,
+      "spine": "assets/scans/c6ee1f7d62f0e3ce/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/c6ee1f7d62f0e3ce/back.webp",
+      "wraparound": "assets/scans/c6ee1f7d62f0e3ce/wrap.webp",
+      "spineAspect": 0.09,
+      "spineSource": "insert"
     },
     {
       "id": "media-131",
@@ -2474,11 +2530,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt3110958.webp",
+      "poster": "assets/scans/8bf560a71143a99c/cover.webp",
       "imdbRating": 6.4,
       "spineColor": "#2c2d35",
       "logo": "assets/logos/media-131.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/now-you-see-me-2/umc.cmc.6i6wgkxcrdqsryn0og1s79hf7"
+      "artworkSource": "https://tv.apple.com/gb/movie/now-you-see-me-2/umc.cmc.6i6wgkxcrdqsryn0og1s79hf7",
+      "posterAspect": 0.863458,
+      "spine": "assets/scans/8bf560a71143a99c/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/8bf560a71143a99c/back.webp",
+      "wraparound": "assets/scans/8bf560a71143a99c/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-132",
@@ -2501,11 +2564,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt4712810.webp",
+      "poster": "assets/scans/5eb17b03996014cc/cover.webp",
       "imdbRating": 5.9,
       "spineColor": "#5f4a2b",
       "logo": "assets/logos/media-132.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/now-you-see-me-now-you-dont/umc.cmc.5z3nsn27dd7g6o6247wfo0zz0"
+      "artworkSource": "https://tv.apple.com/gb/movie/now-you-see-me-now-you-dont/umc.cmc.5z3nsn27dd7g6o6247wfo0zz0",
+      "posterAspect": 0.863052,
+      "spine": "assets/scans/5eb17b03996014cc/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/5eb17b03996014cc/back.webp",
+      "wraparound": "assets/scans/5eb17b03996014cc/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-133",
@@ -2526,11 +2596,18 @@
       "edition": "UK Region B",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt32221196.webp",
+      "poster": "assets/scans/420fe8a3d3e324ce/cover.webp",
       "imdbRating": 6.4,
       "spineColor": "#101315",
       "logo": "assets/logos/media-133.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/one-of-them-days/umc.cmc.5f23c81qocq5jujrsdwq05umt"
+      "artworkSource": "https://tv.apple.com/gb/movie/one-of-them-days/umc.cmc.5f23c81qocq5jujrsdwq05umt",
+      "posterAspect": 0.8484,
+      "spine": "assets/scans/420fe8a3d3e324ce/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/420fe8a3d3e324ce/back.webp",
+      "wraparound": "assets/scans/420fe8a3d3e324ce/wrap.webp",
+      "spineAspect": 0.09,
+      "spineSource": "insert"
     },
     {
       "id": "media-134",
@@ -2553,11 +2630,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1148204.webp",
+      "poster": "assets/scans/4a9771ecd673aaff/cover.webp",
       "imdbRating": 7,
       "spineColor": "#3b423f",
       "logo": "assets/logos/media-134.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/orphan/umc.cmc.1fi6ljc1y1n5v42hgov8e8x6h"
+      "artworkSource": "https://tv.apple.com/gb/movie/orphan/umc.cmc.1fi6ljc1y1n5v42hgov8e8x6h",
+      "posterAspect": 0.846842,
+      "spine": "assets/scans/4a9771ecd673aaff/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/4a9771ecd673aaff/back.webp",
+      "wraparound": "assets/scans/4a9771ecd673aaff/wrap.webp",
+      "spineAspect": 0.11090909090909092,
+      "spineSource": "insert"
     },
     {
       "id": "media-135",
@@ -2579,9 +2663,16 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt11851548.webp",
+      "poster": "assets/scans/2be99e335586ad57/cover.webp",
       "imdbRating": 5.9,
-      "spineColor": "#351d1b"
+      "spineColor": "#351d1b",
+      "posterAspect": 0.865579,
+      "spine": "assets/scans/2be99e335586ad57/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/2be99e335586ad57/back.webp",
+      "wraparound": "assets/scans/2be99e335586ad57/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-136",
@@ -2604,11 +2695,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1109624.webp",
+      "poster": "assets/scans/979145236119a3f7/cover.webp",
       "imdbRating": 7.3,
       "spineColor": "#54472e",
       "logo": "assets/logos/media-136.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/paddington/umc.cmc.759zk34s47omthqjyvc9i6pgo"
+      "artworkSource": "https://tv.apple.com/gb/movie/paddington/umc.cmc.759zk34s47omthqjyvc9i6pgo",
+      "posterAspect": 0.862668,
+      "spine": "assets/scans/979145236119a3f7/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/979145236119a3f7/back.webp",
+      "wraparound": "assets/scans/979145236119a3f7/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-137",
@@ -2631,11 +2729,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt4468740.webp",
+      "poster": "assets/scans/86c550ac4d12d5f7/cover.webp",
       "imdbRating": 7.8,
       "spineColor": "#091523",
       "logo": "assets/logos/media-137.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/paddington-2/umc.cmc.6uanyirozllokd56zsopx7no1"
+      "artworkSource": "https://tv.apple.com/gb/movie/paddington-2/umc.cmc.6uanyirozllokd56zsopx7no1",
+      "posterAspect": 0.862108,
+      "spine": "assets/scans/86c550ac4d12d5f7/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/86c550ac4d12d5f7/back.webp",
+      "wraparound": "assets/scans/86c550ac4d12d5f7/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-138",
@@ -2656,11 +2761,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt5822536.webp",
+      "poster": "assets/scans/6d707410656e58b5/cover.webp",
       "imdbRating": 6.6,
       "spineColor": "#1c1e1f",
       "logo": "assets/logos/media-138.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/paddington-in-peru/umc.cmc.5vw4hd6xvenffic45y8aw22q5"
+      "artworkSource": "https://tv.apple.com/gb/movie/paddington-in-peru/umc.cmc.5vw4hd6xvenffic45y8aw22q5",
+      "posterAspect": 0.873737,
+      "spine": "assets/scans/6d707410656e58b5/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/6d707410656e58b5/back.webp",
+      "wraparound": "assets/scans/6d707410656e58b5/wrap.webp",
+      "spineAspect": 0.06545454545454546,
+      "spineSource": "insert"
     },
     {
       "id": "media-139",
@@ -2683,11 +2795,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1623288.webp",
+      "poster": "assets/scans/0af98783467294e7/cover.webp",
       "imdbRating": 7,
       "spineColor": "#0f2a23",
       "logo": "assets/logos/media-139.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/paranorman/umc.cmc.4ub4fyywjj54yokepgiydxwq7"
+      "artworkSource": "https://tv.apple.com/gb/movie/paranorman/umc.cmc.4ub4fyywjj54yokepgiydxwq7",
+      "posterAspect": 0.854505,
+      "spine": "assets/scans/0af98783467294e7/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/0af98783467294e7/back.webp",
+      "wraparound": "assets/scans/0af98783467294e7/wrap.webp",
+      "spineAspect": 0.09818181818181818,
+      "spineSource": "insert"
     },
     {
       "id": "media-141",
@@ -2709,11 +2828,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1981677.webp",
+      "poster": "assets/scans/194ef0430bdd0321/cover.webp",
       "imdbRating": 7.1,
       "spineColor": "#252323",
       "logo": "assets/logos/media-141.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/pitch-perfect/umc.cmc.30alwxqbg3db46qwgl3n3bire"
+      "artworkSource": "https://tv.apple.com/gb/movie/pitch-perfect/umc.cmc.30alwxqbg3db46qwgl3n3bire",
+      "posterAspect": 0.860987,
+      "spine": "assets/scans/194ef0430bdd0321/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/194ef0430bdd0321/back.webp",
+      "wraparound": "assets/scans/194ef0430bdd0321/wrap.webp",
+      "spineAspect": 0.09909090909090909,
+      "spineSource": "insert"
     },
     {
       "id": "media-142",
@@ -2735,11 +2861,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt2848292.webp",
+      "poster": "assets/scans/ab75385fd2cd8075/cover.webp",
       "imdbRating": 6.4,
       "spineColor": "#504b45",
       "logo": "assets/logos/media-142.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/pitch-perfect-2/umc.cmc.6w39z7sd06tzmsjjuo8phwouh"
+      "artworkSource": "https://tv.apple.com/gb/movie/pitch-perfect-2/umc.cmc.6w39z7sd06tzmsjjuo8phwouh",
+      "posterAspect": 0.863305,
+      "spine": "assets/scans/ab75385fd2cd8075/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/ab75385fd2cd8075/back.webp",
+      "wraparound": "assets/scans/ab75385fd2cd8075/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-143",
@@ -2761,11 +2894,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt4765284.webp",
+      "poster": "assets/scans/510b0c0fafa0f3b5/cover.webp",
       "imdbRating": 5.8,
       "spineColor": "#584214",
       "logo": "assets/logos/media-143.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/pitch-perfect-3/umc.cmc.m9s5srsfa0r9t1ac8t6vgjy4"
+      "artworkSource": "https://tv.apple.com/gb/movie/pitch-perfect-3/umc.cmc.m9s5srsfa0r9t1ac8t6vgjy4",
+      "posterAspect": 0.862745,
+      "spine": "assets/scans/510b0c0fafa0f3b5/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/510b0c0fafa0f3b5/back.webp",
+      "wraparound": "assets/scans/510b0c0fafa0f3b5/wrap.webp",
+      "spineAspect": 0.09363636363636364,
+      "spineSource": "insert"
     },
     {
       "id": "media-144",
@@ -2787,11 +2927,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt7798634.webp",
+      "poster": "assets/scans/dbc4ccee03c16728/cover.webp",
       "imdbRating": 6.9,
       "spineColor": "#071616",
       "logo": "assets/logos/media-144.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/ready-or-not/umc.cmc.70tmfkjw2mgapsonfln8j7yau"
+      "artworkSource": "https://tv.apple.com/gb/movie/ready-or-not/umc.cmc.70tmfkjw2mgapsonfln8j7yau",
+      "posterAspect": 0.860816,
+      "spine": "assets/scans/dbc4ccee03c16728/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/dbc4ccee03c16728/back.webp",
+      "wraparound": "assets/scans/dbc4ccee03c16728/wrap.webp",
+      "spineAspect": 0.09363636363636364,
+      "spineSource": "insert"
     },
     {
       "id": "media-145",
@@ -2814,11 +2961,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1436562.webp",
+      "poster": "assets/scans/1c8a93676eb074d1/cover.webp",
       "imdbRating": 6.9,
       "spineColor": "#43383c",
       "logo": "assets/logos/media-145.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/rio/umc.cmc.3lmioiiqebjsuxfcsrbnem0n0"
+      "artworkSource": "https://tv.apple.com/gb/movie/rio/umc.cmc.3lmioiiqebjsuxfcsrbnem0n0",
+      "posterAspect": 0.864121,
+      "spine": "assets/scans/1c8a93676eb074d1/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/1c8a93676eb074d1/back.webp",
+      "wraparound": "assets/scans/1c8a93676eb074d1/wrap.webp",
+      "spineAspect": 0.09363636363636364,
+      "spineSource": "insert"
     },
     {
       "id": "media-146",
@@ -2840,11 +2994,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt2357291.webp",
+      "poster": "assets/scans/7280887eac22435c/cover.webp",
       "imdbRating": 6.3,
       "spineColor": "#0c1d21",
       "logo": "assets/logos/media-146.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/rio-2/umc.cmc.2gi8e94vdej4eda73nthpefph"
+      "artworkSource": "https://tv.apple.com/gb/movie/rio-2/umc.cmc.2gi8e94vdej4eda73nthpefph",
+      "posterAspect": 0.862514,
+      "spine": "assets/scans/7280887eac22435c/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/7280887eac22435c/back.webp",
+      "wraparound": "assets/scans/7280887eac22435c/wrap.webp",
+      "spineAspect": 0.09181818181818181,
+      "spineSource": "insert"
     },
     {
       "id": "media-147",
@@ -2866,11 +3027,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1336608.webp",
+      "poster": "assets/scans/f332a3045628f898/cover.webp",
       "imdbRating": 5.9,
       "spineColor": "#101129",
       "logo": "assets/logos/media-147.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/rock-of-ages/umc.cmc.5bxyz9ofxe2mgjaumw9n4nblw"
+      "artworkSource": "https://tv.apple.com/gb/movie/rock-of-ages/umc.cmc.5bxyz9ofxe2mgjaumw9n4nblw",
+      "posterAspect": 0.858586,
+      "spine": "assets/scans/f332a3045628f898/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/f332a3045628f898/back.webp",
+      "wraparound": "assets/scans/f332a3045628f898/wrap.webp",
+      "spineAspect": 0.10272727272727272,
+      "spineSource": "insert"
     },
     {
       "id": "media-148",
@@ -3134,11 +3302,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt0267913.webp",
+      "poster": "assets/scans/d95a419a86f5ee5a/cover.webp",
       "imdbRating": 5.4,
       "spineColor": "#032323",
       "logo": "assets/logos/media-013.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/scooby-doo/umc.cmc.2nhm2ryne0kgopjp0tljsejdy"
+      "artworkSource": "https://tv.apple.com/gb/movie/scooby-doo/umc.cmc.2nhm2ryne0kgopjp0tljsejdy",
+      "posterAspect": 0.857618,
+      "spine": "assets/scans/d95a419a86f5ee5a/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/d95a419a86f5ee5a/back.webp",
+      "wraparound": "assets/scans/d95a419a86f5ee5a/wrap.webp",
+      "spineAspect": 0.08454545454545455,
+      "spineSource": "insert"
     },
     {
       "id": "media-014",
@@ -3159,11 +3334,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt0117571.webp",
+      "poster": "assets/scans/bca0eda054297b21/cover.webp",
       "imdbRating": 7.5,
       "spineColor": "#181a19",
       "logo": "assets/logos/media-014.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/scream/umc.cmc.3lqkarljab5l2z8ifgezgqjvg"
+      "artworkSource": "https://tv.apple.com/gb/movie/scream/umc.cmc.3lqkarljab5l2z8ifgezgqjvg",
+      "posterAspect": 0.854658,
+      "spine": "assets/scans/bca0eda054297b21/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/bca0eda054297b21/back.webp",
+      "wraparound": "assets/scans/bca0eda054297b21/wrap.webp",
+      "spineAspect": 0.0890909090909091,
+      "spineSource": "insert"
     },
     {
       "id": "media-015",
@@ -3185,11 +3367,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt0120082.webp",
+      "poster": "assets/scans/c9993d1089ef9891/cover.webp",
       "imdbRating": 6.4,
       "spineColor": "#2e2c2c",
       "logo": "assets/logos/media-015.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/scream-2/umc.cmc.5v3zr4lk7ntx6b2gjgu54tymn"
+      "artworkSource": "https://tv.apple.com/gb/movie/scream-2/umc.cmc.5v3zr4lk7ntx6b2gjgu54tymn",
+      "posterAspect": 0.856902,
+      "spine": "assets/scans/c9993d1089ef9891/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/c9993d1089ef9891/back.webp",
+      "wraparound": "assets/scans/c9993d1089ef9891/wrap.webp",
+      "spineAspect": 0.0890909090909091,
+      "spineSource": "insert"
     },
     {
       "id": "media-016",
@@ -3210,11 +3399,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt0134084.webp",
+      "poster": "assets/scans/a2b104b0dd71ace2/cover.webp",
       "imdbRating": 5.7,
       "spineColor": "#181716",
       "logo": "assets/logos/media-016.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/scream-3/umc.cmc.4iynr6f1mm6ktnb3x38wj8gwd"
+      "artworkSource": "https://tv.apple.com/gb/movie/scream-3/umc.cmc.4iynr6f1mm6ktnb3x38wj8gwd",
+      "posterAspect": 0.857868,
+      "spine": "assets/scans/a2b104b0dd71ace2/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/a2b104b0dd71ace2/back.webp",
+      "wraparound": "assets/scans/a2b104b0dd71ace2/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-017",
@@ -3236,11 +3432,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1262416.webp",
+      "poster": "assets/scans/00738aab62bec0c7/cover.webp",
       "imdbRating": 6.3,
       "spineColor": "#4b494c",
       "logo": "assets/logos/media-017.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/scream-4/umc.cmc.461ipt9qos6erlur1k8gfjvrk"
+      "artworkSource": "https://tv.apple.com/gb/movie/scream-4/umc.cmc.461ipt9qos6erlur1k8gfjvrk",
+      "posterAspect": 0.853535,
+      "spine": "assets/scans/00738aab62bec0c7/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/00738aab62bec0c7/back.webp",
+      "wraparound": "assets/scans/00738aab62bec0c7/wrap.webp",
+      "spineAspect": 0.09181818181818181,
+      "spineSource": "insert"
     },
     {
       "id": "media-018",
@@ -3261,11 +3464,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt11245972.webp",
+      "poster": "assets/scans/a3cf635a2f772224/cover.webp",
       "imdbRating": 6.3,
       "spineColor": "#0a1316",
       "logo": "assets/logos/media-018.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/scream/umc.cmc.2nvat51ou1gv5nny14iwofv5k"
+      "artworkSource": "https://tv.apple.com/gb/movie/scream/umc.cmc.2nvat51ou1gv5nny14iwofv5k",
+      "posterAspect": 0.846927,
+      "spine": "assets/scans/a3cf635a2f772224/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/a3cf635a2f772224/back.webp",
+      "wraparound": "assets/scans/a3cf635a2f772224/wrap.webp",
+      "spineAspect": 0.08727272727272728,
+      "spineSource": "insert"
     },
     {
       "id": "media-019",
@@ -3287,11 +3497,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt17663992.webp",
+      "poster": "assets/scans/86cf470610f99077/cover.webp",
       "imdbRating": 6.4,
       "spineColor": "#141312",
       "logo": "assets/logos/media-019.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/scream-vi/umc.cmc.5fnh2i9j7hj024r3v5hokob6g"
+      "artworkSource": "https://tv.apple.com/gb/movie/scream-vi/umc.cmc.5fnh2i9j7hj024r3v5hokob6g",
+      "posterAspect": 0.853206,
+      "spine": "assets/scans/86cf470610f99077/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/86cf470610f99077/back.webp",
+      "wraparound": "assets/scans/86cf470610f99077/wrap.webp",
+      "spineAspect": 0.08818181818181818,
+      "spineSource": "insert"
     },
     {
       "id": "media-020",
@@ -3313,11 +3530,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt27047903.webp",
+      "poster": "assets/scans/98527f8af86d4ea9/cover.webp",
       "imdbRating": 5.4,
       "spineColor": "#532916",
       "logo": "assets/logos/media-020.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/scream-7/umc.cmc.5ixcl8t6tpioajy76jxjh31ro"
+      "artworkSource": "https://tv.apple.com/gb/movie/scream-7/umc.cmc.5ixcl8t6tpioajy76jxjh31ro",
+      "posterAspect": 0.85618,
+      "spine": "assets/scans/98527f8af86d4ea9/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/98527f8af86d4ea9/back.webp",
+      "wraparound": "assets/scans/98527f8af86d4ea9/wrap.webp",
+      "spineAspect": 0.08727272727272728,
+      "spineSource": "insert"
     },
     {
       "id": "media-021",
@@ -3338,11 +3562,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1922777.webp",
+      "poster": "assets/scans/aa3f739bcb602a6c/cover.webp",
       "imdbRating": 6.8,
       "spineColor": "#271d1b",
       "logo": "assets/logos/media-021.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/sinister/umc.cmc.7ba5per21t4frbzy5t9ands4r"
+      "artworkSource": "https://tv.apple.com/gb/movie/sinister/umc.cmc.7ba5per21t4frbzy5t9ands4r",
+      "posterAspect": 0.863406,
+      "spine": "assets/scans/aa3f739bcb602a6c/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/aa3f739bcb602a6c/back.webp",
+      "wraparound": "assets/scans/aa3f739bcb602a6c/wrap.webp",
+      "spineAspect": 0.09727272727272727,
+      "spineSource": "insert"
     },
     {
       "id": "media-022",
@@ -3365,11 +3596,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt31193180.webp",
+      "poster": "assets/scans/e628ff4640046fbf/cover.webp",
       "imdbRating": 7.5,
       "spineColor": "#3a2014",
       "logo": "assets/logos/media-022.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/sinners/umc.cmc.tl0hc0j1vx7nrrz89gxzxsx9"
+      "artworkSource": "https://tv.apple.com/gb/movie/sinners/umc.cmc.tl0hc0j1vx7nrrz89gxzxsx9",
+      "posterAspect": 0.86491,
+      "spine": "assets/scans/e628ff4640046fbf/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/e628ff4640046fbf/back.webp",
+      "wraparound": "assets/scans/e628ff4640046fbf/wrap.webp",
+      "spineAspect": 0.07454545454545454,
+      "spineSource": "insert"
     },
     {
       "id": "media-024",
@@ -3531,11 +3769,18 @@
       "edition": "Theatrical Cut",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt0482606.webp",
+      "poster": "assets/scans/2cb12c7f9ffbb2dd/cover.webp",
       "imdbRating": 6.1,
       "spineColor": "#21120a",
       "logo": "assets/logos/media-076.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/the-strangers/umc.cmc.6p21a88s4fpb0x3j03v8njszy"
+      "artworkSource": "https://tv.apple.com/gb/movie/the-strangers/umc.cmc.6p21a88s4fpb0x3j03v8njszy",
+      "posterAspect": 0.866217,
+      "spine": "assets/scans/2cb12c7f9ffbb2dd/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/2cb12c7f9ffbb2dd/back.webp",
+      "wraparound": "assets/scans/2cb12c7f9ffbb2dd/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-077",
@@ -3557,11 +3802,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1285009.webp",
+      "poster": "assets/scans/a5235d6b17eca89d/cover.webp",
       "imdbRating": 5.3,
       "spineColor": "#1b1616",
       "logo": "assets/logos/media-077.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/the-strangers-prey-at-night/umc.cmc.5kyjobuzyuyszkq10tfdoadkq"
+      "artworkSource": "https://tv.apple.com/gb/movie/the-strangers-prey-at-night/umc.cmc.5kyjobuzyuyszkq10tfdoadkq",
+      "posterAspect": 0.867003,
+      "spine": "assets/scans/a5235d6b17eca89d/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/a5235d6b17eca89d/back.webp",
+      "wraparound": "assets/scans/a5235d6b17eca89d/wrap.webp",
+      "spineAspect": 0.07363636363636364,
+      "spineSource": "insert"
     },
     {
       "id": "media-107",
@@ -3582,11 +3834,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt22050754.webp",
+      "poster": "assets/scans/2c8cc01115cebc18/cover.webp",
       "imdbRating": 4.7,
       "spineColor": "#111211",
       "logo": "assets/logos/media-107.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/the-strangers-chapter-1/umc.cmc.1x8d5lgrbbnpm7wc5wv70jjsl"
+      "artworkSource": "https://tv.apple.com/gb/movie/the-strangers-chapter-1/umc.cmc.1x8d5lgrbbnpm7wc5wv70jjsl",
+      "posterAspect": 0.864759,
+      "spine": "assets/scans/2c8cc01115cebc18/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/2c8cc01115cebc18/back.webp",
+      "wraparound": "assets/scans/2c8cc01115cebc18/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-108",
@@ -3607,11 +3866,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt28671344.webp",
+      "poster": "assets/scans/81dda72dcbe6b7ba/cover.webp",
       "imdbRating": 4.7,
       "spineColor": "#2e1210",
       "logo": "assets/logos/media-108.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/the-strangers---chapter-2/umc.cmc.736igzl6tqdjsyvj0lm11kuf0"
+      "artworkSource": "https://tv.apple.com/gb/movie/the-strangers---chapter-2/umc.cmc.736igzl6tqdjsyvj0lm11kuf0",
+      "posterAspect": 0.864198,
+      "spine": "assets/scans/81dda72dcbe6b7ba/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/81dda72dcbe6b7ba/back.webp",
+      "wraparound": "assets/scans/81dda72dcbe6b7ba/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-109",
@@ -3633,11 +3899,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt17526714.webp",
+      "poster": "assets/scans/40bbdcfed3a99e5e/cover.webp",
       "imdbRating": 7.2,
       "spineColor": "#524849",
       "logo": "assets/logos/media-109.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/the-substance/umc.cmc.3fc032hv09dz1k89a1fa47396"
+      "artworkSource": "https://tv.apple.com/gb/movie/the-substance/umc.cmc.3fc032hv09dz1k89a1fa47396",
+      "posterAspect": 0.855705,
+      "spine": "assets/scans/40bbdcfed3a99e5e/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/40bbdcfed3a99e5e/back.webp",
+      "wraparound": "assets/scans/40bbdcfed3a99e5e/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-030",
@@ -3660,11 +3933,19 @@
       "edition": "Extended Cut",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1386697.webp",
+      "poster": "assets/scans/b783154ff9c9687c/cover.webp",
       "imdbRating": 5.9,
       "spineColor": "#3a292c",
       "logo": "assets/logos/media-030.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/suicide-squad/umc.cmc.6k5s2va2k3js0xm6tjifw4s1b"
+      "artworkSource": "https://tv.apple.com/gb/movie/suicide-squad/umc.cmc.6k5s2va2k3js0xm6tjifw4s1b",
+      "posterAspect": 0.798537,
+      "spine": "assets/scans/b783154ff9c9687c/spine.webp",
+      "coverSource": "Scanned SteelBook: open case and closed spine",
+      "backCover": "assets/scans/b783154ff9c9687c/back.webp",
+      "wraparound": "assets/scans/b783154ff9c9687c/wrap.webp",
+      "spineAspect": 0.08727272727272728,
+      "spineSource": "closed-case",
+      "caseType": "steelbook"
     },
     {
       "id": "media-031",
@@ -3685,9 +3966,16 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt0408236.webp",
+      "poster": "assets/scans/6420a3f42a2ec670/cover.webp",
       "imdbRating": 7.3,
-      "spineColor": "#2a2626"
+      "spineColor": "#2a2626",
+      "posterAspect": 0.869101,
+      "spine": "assets/scans/6420a3f42a2ec670/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/6420a3f42a2ec670/back.webp",
+      "wraparound": "assets/scans/6420a3f42a2ec670/wrap.webp",
+      "spineAspect": 0.07454545454545454,
+      "spineSource": "insert"
     },
     {
       "id": "media-032",
@@ -3709,9 +3997,16 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt10638522.webp",
+      "poster": "assets/scans/162a88a643645bca/cover.webp",
       "imdbRating": 7,
-      "spineColor": "#191f1f"
+      "spineColor": "#191f1f",
+      "posterAspect": 0.845724,
+      "spine": "assets/scans/162a88a643645bca/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/162a88a643645bca/back.webp",
+      "wraparound": "assets/scans/162a88a643645bca/wrap.webp",
+      "spineAspect": 0.08818181818181818,
+      "spineSource": "insert"
     },
     {
       "id": "media-033",
@@ -3733,11 +4028,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt0398286.webp",
+      "poster": "assets/scans/f82e8b90c1eed84a/cover.webp",
       "imdbRating": 7.7,
       "spineColor": "#0c2b18",
       "logo": "assets/logos/media-033.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/tangled/umc.cmc.4bofe8sikofs0fnarn3pd6u5p"
+      "artworkSource": "https://tv.apple.com/gb/movie/tangled/umc.cmc.4bofe8sikofs0fnarn3pd6u5p",
+      "posterAspect": 0.85786,
+      "spine": "assets/scans/f82e8b90c1eed84a/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/f82e8b90c1eed84a/back.webp",
+      "wraparound": "assets/scans/f82e8b90c1eed84a/wrap.webp",
+      "spineAspect": 0.09454545454545454,
+      "spineSource": "insert"
     },
     {
       "id": "media-055",
@@ -3807,11 +4109,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt27911000.webp",
+      "poster": "assets/scans/53be37eb6c719d8b/cover.webp",
       "imdbRating": 6.2,
       "spineColor": "#3a2c30",
       "logo": "assets/logos/media-057.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/terrifier-3/umc.cmc.36hypoqdnlpg166q96a5m6tqz"
+      "artworkSource": "https://tv.apple.com/gb/movie/terrifier-3/umc.cmc.36hypoqdnlpg166q96a5m6tqz",
+      "posterAspect": 0.86153,
+      "spine": "assets/scans/53be37eb6c719d8b/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/53be37eb6c719d8b/back.webp",
+      "wraparound": "assets/scans/53be37eb6c719d8b/wrap.webp",
+      "spineAspect": 0.08818181818181818,
+      "spineSource": "insert"
     },
     {
       "id": "media-112",
@@ -3832,11 +4141,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt20969586.webp",
+      "poster": "assets/scans/348e2f30fce728ed/cover.webp",
       "imdbRating": 7.1,
       "spineColor": "#25211e",
       "logo": "assets/logos/media-112.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/thunderbolts/umc.cmc.67bgkyn0fzr8n7ngw0v4mi2df"
+      "artworkSource": "https://tv.apple.com/gb/movie/thunderbolts/umc.cmc.67bgkyn0fzr8n7ngw0v4mi2df",
+      "posterAspect": 0.868687,
+      "spine": "assets/scans/348e2f30fce728ed/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/348e2f30fce728ed/back.webp",
+      "wraparound": "assets/scans/348e2f30fce728ed/wrap.webp",
+      "spineAspect": 0.07454545454545454,
+      "spineSource": "insert"
     },
     {
       "id": "media-113",
@@ -3964,11 +4280,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt0386117.webp",
+      "poster": "assets/scans/d50f28dea8c5d64f/cover.webp",
       "imdbRating": 6.7,
       "spineColor": "#48443a",
       "logo": "assets/logos/media-117.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/where-the-wild-things-are/umc.cmc.ch4qmszably0gsr14ajua5mp"
+      "artworkSource": "https://tv.apple.com/gb/movie/where-the-wild-things-are/umc.cmc.ch4qmszably0gsr14ajua5mp",
+      "posterAspect": 0.863713,
+      "spine": "assets/scans/d50f28dea8c5d64f/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/d50f28dea8c5d64f/back.webp",
+      "wraparound": "assets/scans/d50f28dea8c5d64f/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-118",
@@ -3991,11 +4314,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1262426.webp",
+      "poster": "assets/scans/354200ad6a6b9b18/cover.webp",
       "imdbRating": 7.3,
       "spineColor": "#181912",
       "logo": "assets/logos/media-118.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/wicked/umc.cmc.2y47u72bw6uhh0g4zpgxkvatk"
+      "artworkSource": "https://tv.apple.com/gb/movie/wicked/umc.cmc.2y47u72bw6uhh0g4zpgxkvatk",
+      "posterAspect": 0.868908,
+      "spine": "assets/scans/354200ad6a6b9b18/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/354200ad6a6b9b18/back.webp",
+      "wraparound": "assets/scans/354200ad6a6b9b18/wrap.webp",
+      "spineAspect": 0.09181818181818181,
+      "spineSource": "insert"
     },
     {
       "id": "media-119",
@@ -4016,9 +4346,16 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1024255.webp",
+      "poster": "assets/scans/6a9dba1d43c04c8f/cover.webp",
       "imdbRating": 6.1,
-      "spineColor": "#5f364e"
+      "spineColor": "#5f364e",
+      "posterAspect": 0.865014,
+      "spine": "assets/scans/6a9dba1d43c04c8f/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/6a9dba1d43c04c8f/back.webp",
+      "wraparound": "assets/scans/6a9dba1d43c04c8f/wrap.webp",
+      "spineAspect": 0.06909090909090909,
+      "spineSource": "insert"
     },
     {
       "id": "media-110",
@@ -4040,11 +4377,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt4263482.webp",
+      "poster": "assets/scans/6f1a6e973ab46272/cover.webp",
       "imdbRating": 7,
       "spineColor": "#1a1816",
       "logo": "assets/logos/media-110.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/the-witch/umc.cmc.avhbnh188mvevcmjqmdukeam"
+      "artworkSource": "https://tv.apple.com/gb/movie/the-witch/umc.cmc.avhbnh188mvevcmjqmdukeam",
+      "posterAspect": 0.863636,
+      "spine": "assets/scans/6f1a6e973ab46272/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/6f1a6e973ab46272/back.webp",
+      "wraparound": "assets/scans/6f1a6e973ab46272/wrap.webp",
+      "spineAspect": 0.09909090909090909,
+      "spineSource": "insert"
     },
     {
       "id": "media-111",
@@ -4067,11 +4411,18 @@
       "edition": "UK Theatrical Cut",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1596365.webp",
+      "poster": "assets/scans/1aa063034ac9bd1b/cover.webp",
       "imdbRating": 6.4,
       "spineColor": "#2a2217",
       "logo": "assets/logos/media-111.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/the-woman-in-black/umc.cmc.1hbu3spshjecj64truew8xdd4"
+      "artworkSource": "https://tv.apple.com/gb/movie/the-woman-in-black/umc.cmc.1hbu3spshjecj64truew8xdd4",
+      "posterAspect": 0.867606,
+      "spine": "assets/scans/1aa063034ac9bd1b/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/1aa063034ac9bd1b/back.webp",
+      "wraparound": "assets/scans/1aa063034ac9bd1b/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-120",
@@ -4095,11 +4446,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt1772341.webp",
+      "poster": "assets/scans/711744cf87aa56d8/cover.webp",
       "imdbRating": 7.7,
       "spineColor": "#7a0c0f",
       "logo": "assets/logos/media-120.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/wreck-it-ralph/umc.cmc.3e0y51zik2vn78l7ejylep5ri"
+      "artworkSource": "https://tv.apple.com/gb/movie/wreck-it-ralph/umc.cmc.3e0y51zik2vn78l7ejylep5ri",
+      "posterAspect": 0.859541,
+      "spine": "assets/scans/711744cf87aa56d8/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/711744cf87aa56d8/back.webp",
+      "wraparound": "assets/scans/711744cf87aa56d8/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-121",
@@ -4120,11 +4478,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt13560574.webp",
+      "poster": "assets/scans/dc40e87aed6f9007/cover.webp",
       "imdbRating": 6.5,
       "spineColor": "#50281f",
       "logo": "assets/logos/media-121.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/x/umc.cmc.374atzbqxnf247n8m1r3pvkio"
+      "artworkSource": "https://tv.apple.com/gb/movie/x/umc.cmc.374atzbqxnf247n8m1r3pvkio",
+      "posterAspect": 0.866442,
+      "spine": "assets/scans/dc40e87aed6f9007/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/dc40e87aed6f9007/back.webp",
+      "wraparound": "assets/scans/dc40e87aed6f9007/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "media-140",
@@ -4146,11 +4511,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt18925334.webp",
+      "poster": "assets/scans/570f8e4985f92336/cover.webp",
       "imdbRating": 7,
       "spineColor": "#121918",
       "logo": "assets/logos/media-140.webp",
       "artworkSource": "https://tv.apple.com/gb/movie/pearl/umc.cmc.75j73kjmgv3th4uw9nrotobyq",
+      "posterAspect": 0.859678,
+      "spine": "assets/scans/570f8e4985f92336/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/570f8e4985f92336/back.webp",
+      "wraparound": "assets/scans/570f8e4985f92336/wrap.webp",
+      "spineAspect": 0.0809090909090909,
+      "spineSource": "insert",
       "caseColor": "#9b1828"
     },
     {
@@ -4173,11 +4545,18 @@
       "edition": "",
       "overview": "",
       "status": "owned",
-      "poster": "assets/covers/tt22048412.webp",
+      "poster": "assets/scans/7c77ed60bb016465/cover.webp",
       "imdbRating": 6.2,
       "spineColor": "#6d4328",
       "logo": "assets/logos/media-126.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/maxxxine/umc.cmc.7hh7hdix4whegydkptauouew6"
+      "artworkSource": "https://tv.apple.com/gb/movie/maxxxine/umc.cmc.7hh7hdix4whegydkptauouew6",
+      "posterAspect": 0.851328,
+      "spine": "assets/scans/7c77ed60bb016465/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/7c77ed60bb016465/back.webp",
+      "wraparound": "assets/scans/7c77ed60bb016465/wrap.webp",
+      "spineAspect": 0.07545454545454545,
+      "spineSource": "insert"
     },
     {
       "id": "wish-tt0145487",
@@ -5156,7 +5535,7 @@
       "status": "owned",
       "shelfOrder": 98,
       "edition": "10 Film Collection",
-      "poster": "",
+      "poster": "assets/scans/7da506504a1c6b47/cover.webp",
       "logo": "",
       "spineColor": "#302927",
       "filmIds": [
@@ -5170,7 +5549,14 @@
         "media-105",
         "media-023",
         "media-012"
-      ]
+      ],
+      "posterAspect": 0.80123,
+      "spine": "assets/scans/7da506504a1c6b47/spine.webp",
+      "coverSource": "Scanned cardboard box: front cover and spine",
+      "spineAspect": 0.35555555555555557,
+      "spineSource": "box-spine",
+      "caseType": "cardboard",
+      "spineFullHeight": true
     },
     {
       "id": "terrifier-bloody-duo",
@@ -5187,13 +5573,20 @@
       "status": "owned",
       "shelfOrder": 133,
       "edition": "The Bloody Duo",
-      "poster": "",
+      "poster": "assets/scans/7e4d5ff49ed7e036/cover.webp",
       "logo": "",
       "spineColor": "#322629",
       "filmIds": [
         "media-055",
         "media-056"
-      ]
+      ],
+      "posterAspect": 0.863636,
+      "spine": "assets/scans/7e4d5ff49ed7e036/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/7e4d5ff49ed7e036/back.webp",
+      "wraparound": "assets/scans/7e4d5ff49ed7e036/wrap.webp",
+      "spineAspect": 0.08818181818181818,
+      "spineSource": "insert"
     },
     {
       "id": "star-wars-episodes-i-vi",
@@ -5211,7 +5604,7 @@
       "status": "owned",
       "shelfOrder": 118,
       "edition": "6 Film Collection",
-      "poster": "",
+      "poster": "assets/scans/311397a9a07e7145/cover.webp",
       "logo": "",
       "spineColor": "#222d39",
       "filmIds": [
@@ -5221,7 +5614,14 @@
         "media-027",
         "media-028",
         "media-029"
-      ]
+      ],
+      "posterAspect": 0.799806,
+      "spine": "assets/scans/311397a9a07e7145/spine.webp",
+      "coverSource": "Scanned cardboard box: front cover and spine",
+      "spineAspect": 0.24539877300613497,
+      "spineSource": "box-spine",
+      "caseType": "cardboard",
+      "spineFullHeight": true
     },
     {
       "id": "transformers-4-movie-collection",
@@ -5240,7 +5640,7 @@
       "status": "owned",
       "shelfOrder": 136,
       "edition": "4 Movie Collection",
-      "poster": "",
+      "poster": "assets/scans/df309f893996ab2b/cover.webp",
       "logo": "",
       "spineColor": "#2d353b",
       "filmIds": [
@@ -5248,7 +5648,14 @@
         "media-114",
         "media-115",
         "media-116"
-      ]
+      ],
+      "posterAspect": 0.868642,
+      "spine": "assets/scans/df309f893996ab2b/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/df309f893996ab2b/back.webp",
+      "wraparound": "assets/scans/df309f893996ab2b/wrap.webp",
+      "spineAspect": 0.13818181818181818,
+      "spineSource": "insert"
     },
     {
       "id": "obsession-2026",
@@ -5269,10 +5676,17 @@
       "edition": "",
       "overview": "A man's wish for a beautiful woman to fall in love with him has terrible consequences when she starts to display increasingly disturbing and obsessive behaviour.",
       "status": "owned",
-      "poster": "assets/covers/obsession-2026.webp",
+      "poster": "assets/scans/1d754a9ae12d45a7/cover.webp",
       "logo": "assets/logos/obsession-2026.webp",
       "spineColor": "#1a1412",
-      "artworkSource": "https://tv.apple.com/gb/movie/obsession/umc.cmc.5n9tcj7azek0g9igds7ybcc0s"
+      "artworkSource": "https://tv.apple.com/gb/movie/obsession/umc.cmc.5n9tcj7azek0g9igds7ybcc0s",
+      "posterAspect": 0.864835,
+      "spine": "assets/scans/1d754a9ae12d45a7/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/1d754a9ae12d45a7/back.webp",
+      "wraparound": "assets/scans/1d754a9ae12d45a7/wrap.webp",
+      "spineAspect": 0.09272727272727273,
+      "spineSource": "insert"
     },
     {
       "id": "season-of-the-witch-2011",
@@ -5293,10 +5707,17 @@
       "edition": "",
       "overview": "A 14th century Crusader returns to a homeland devastated by the Black Plague. A beleaguered church, deeming sorcery the culprit of the plague, commands the two knights to transport an accused witch to a remote abbey, where monks will perform a ritual in hopes of ending the pestilence. A priest, a grieving knight, a disgraced itinerant and a headstrong youth who can only dream of becoming a knight join a mission troubled by mythically hostile wilderness and fierce contention over the fate of the girl. When the embattled party arrives at the abbey, a horrific discovery jeopardises the knight's pledge to ensure the girl fair treatment, and pits them against an inexplicably powerful and destructive force.",
       "status": "owned",
-      "poster": "assets/covers/season-of-the-witch-2011.webp",
+      "poster": "assets/scans/fa652199a7f0df3d/cover.webp",
       "logo": "assets/logos/season-of-the-witch-2011.webp",
       "spineColor": "#443729",
-      "artworkSource": "https://tv.apple.com/gb/movie/season-of-the-witch/umc.cmc.41fh5wcczcz18vwa96dl6is0b"
+      "artworkSource": "https://tv.apple.com/gb/movie/season-of-the-witch/umc.cmc.41fh5wcczcz18vwa96dl6is0b",
+      "posterAspect": 0.857303,
+      "spine": "assets/scans/fa652199a7f0df3d/spine.webp",
+      "coverSource": "Scanned physical insert",
+      "backCover": "assets/scans/fa652199a7f0df3d/back.webp",
+      "wraparound": "assets/scans/fa652199a7f0df3d/wrap.webp",
+      "spineAspect": 0.08818181818181818,
+      "spineSource": "insert"
     }
   ]
 }
