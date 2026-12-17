@@ -246,5 +246,27 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result.status_code,400)
         self.assertEqual((self.root/'collection.json').read_bytes(),before)
 
+    def test_shelf_editor_only_lists_physical_owned_cases_and_saves_layout(self):
+        collection=self.root/'collection.json'
+        data=json.loads(collection.read_text())
+        data['films'] += [dict(id='box',title='Collection',status='owned',filmIds=['example'],shelfOrder=1),dict(id='next',title='Next case',status='owned',shelfOrder=2),dict(id='wish',title='Wishlist film',status='wishlist',shelfOrder=3)]
+        collection.write_text(json.dumps(data)); before=collection.read_bytes()
+        layout=self.root/'shelf-layout.json'
+        layout.write_text(json.dumps({'standardCasesPerShelf':11,'columns':2,'breakAfter':[]})); original=layout.read_bytes()
+        result=self.client.get('/api/shelf-layout').get_json()
+        self.assertEqual([case['id'] for case in result['cases']],['box','next'])
+        for ends in [['example'],['wish'],['next','box'],['box','box'],['missing']]:
+            response=self.client.post('/api/shelf-layout',json={'breakAfter':ends},headers=self.headers)
+            self.assertEqual(response.status_code,400)
+            self.assertEqual(layout.read_bytes(),original)
+        response=self.client.post('/api/shelf-layout',json={'breakAfter':['box','next']},headers=self.headers)
+        self.assertEqual(response.status_code,200,response.get_json())
+        saved=json.loads(layout.read_text())
+        self.assertEqual(saved,{'standardCasesPerShelf':11,'columns':2,'breakAfter':['box','next']})
+        self.assertEqual(collection.read_bytes(),before)
+        backups=list((self.root/'backups').glob('*-shelf-layout.json'))
+        self.assertEqual(len(backups),1)
+        self.assertEqual(backups[0].read_bytes(),original)
+
 
 if __name__=='__main__':unittest.main()

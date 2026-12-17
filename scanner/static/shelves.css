@@ -1,0 +1,12 @@
+#shelf-ends { display:grid; gap:12px; margin:24px 0; }
+.shelf-end { display:grid; grid-template-columns:90px minmax(0,1fr) auto; gap:12px; align-items:center; padding:20px; border:1px solid var(--line); border-radius:8px; background:#151810; }
+.shelf-end label { font-size:13px; color:var(--accent); }
+.shelf-end select { width:100%; min-height:44px; max-width:none; }
+.shelf-range { grid-column:2 / -1; font-size:12px; color:var(--muted); margin:0; }
+.shelf-end button { min-height:44px; }
+#status { color:var(--accent); }
+@media(max-width:600px) {
+  .shelf-end { grid-template-columns:minmax(0,1fr) auto; padding:14px; }
+  .shelf-end select { grid-column:1 / -1; grid-row:2; font-size:16px; }
+  .shelf-range { grid-column:1 / -1; }
+}

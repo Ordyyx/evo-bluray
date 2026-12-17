@@ -8,7 +8,7 @@
   <title>Evo — On the shelf</title>
   <link rel="icon" href="assets/disc.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=full-spine-1">
-  <script type="module" src="library.js?v=fresh-scans-1"></script>
+  <script type="module" src="library.js?v=shelf-editor-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#library">Skip to the shelf</a>
@@ -28,6 +28,7 @@
         <label class="search"><span id="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Find a film…" aria-label="Search films"></label>
       </div>
       <div class="shelf-toolbar"><div class="shelf-caption"><span class="status-dot"></span><span id="result-count" role="status" aria-live="polite">Opening the collection…</span><span class="shelf-tip">Select a spine to take a closer look</span></div><div class="selects"><label><span class="sr-only">Filter by genre</span><select id="genre"><option value="">All genres</option></select></label><label><span class="sr-only">Sort films</span><select id="sort"><option value="shelf">Shelf order</option><option value="title">Title A–Z</option><option value="year">Newest releases</option><option value="added">Recently added</option><option value="runtime">Longest first</option></select></label></div></div>
+      <a id="edit-shelves" class="text-button" href="http://127.0.0.1:8787/shelves" target="_blank" rel="noopener" hidden>Choose where each shelf ends ↗</a>
       <div id="shelves" class="shelves" aria-label="Browse film spines" aria-busy="true"></div>
       <div id="empty" class="empty" hidden><span class="empty-disc" aria-hidden="true">◎</span><h2 id="empty-title">Nothing on this shelf.</h2><p id="empty-copy">Try another title or give those filters a little more room.</p><button id="reset" class="text-button" type="button">Clear filters ↗</button></div>
       <noscript><p class="empty">Enable JavaScript to browse the shelf. You can also <a href="collection.json">view the collection file</a>.</p></noscript>

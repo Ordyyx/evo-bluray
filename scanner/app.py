@@ -130,6 +130,45 @@ def upload():
     return jsonify(new_job(scan.read(), scan.filename or 'scan', request.form.get('kind', 'insert')))
 
 
+def shelf_cases():
+    films = json.loads((ROOT / 'collection.json').read_text())['films']
+    contained = {member for film in films for member in film.get('filmIds', [])}
+    ordered = sorted([f for f in films if f.get('status') == 'owned' and f['id'] not in contained], key=lambda f: f.get('shelfOrder', float('inf')))
+    return [{'id': f['id'], 'title': f['title'], 'year': f.get('year')} for f in ordered]
+
+
+@app.get('/shelves')
+def shelf_editor():
+    return send_from_directory(app.static_folder, 'shelves.html')
+
+
+@app.get('/api/shelf-layout')
+def get_shelf_layout():
+    return jsonify(layout=json.loads((ROOT / 'shelf-layout.json').read_text()), cases=shelf_cases(), token=TOKEN)
+
+
+@app.post('/api/shelf-layout')
+def save_shelf_layout():
+    ends = request.json.get('breakAfter')
+    cases = shelf_cases()
+    indices = {case['id']: index for index, case in enumerate(cases)}
+    if not isinstance(ends, list) or any(not isinstance(ident, str) or ident not in indices for ident in ends):
+        raise ValueError('Choose an owned film or collection for every shelf end.')
+    positions = [indices[ident] for ident in ends]
+    if positions != sorted(set(positions)):
+        raise ValueError('Shelf ends must follow your shelf order, without duplicates.')
+    with LOCK:
+        path = ROOT / 'shelf-layout.json'
+        layout = json.loads(path.read_text())
+        backup = BACKUPS / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + secrets.token_hex(4) + '-shelf-layout.json')
+        shutil.copy2(path, backup)
+        layout['breakAfter'] = ends
+        temporary = path.with_suffix('.json.tmp')
+        temporary.write_text(json.dumps(layout, ensure_ascii=False, indent=2) + '\n')
+        os.replace(temporary, path)
+    return jsonify(ok=True, layout=layout)
+
+
 @app.get('/api/inbox')
 def inbox():
     items = []

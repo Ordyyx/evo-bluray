@@ -77,3 +77,8 @@ This replaces the earlier narrow-spine-plate preset. Older exported files are ke
 Choose **Cardboard box · front + spine**. Scan the front face against the glass, then crop its four corners. This whole crop is the cover; there are no fold guides. Scan the box spine separately, crop its full artwork upright, and select the collection title before saving. You can upload either image or use the watched scan folder. Both different scans must be cropped before saving.
 
 The box spine uses its actual proportions at full height, with no blue or black cap. Only the front and spine are exported as WebP; existing back-cover artwork stays unchanged. Both original images and a collection backup remain local. Refresh Cover Studio after restarting its server to see the new mode.
+
+
+## Choose the last case on each shelf
+
+Open **Choose where each shelf ends** in Cover Studio or the local collection. Select the last case on shelves 1, 2, 3 and so on (left to right, then down). Add the next shelf as needed, and press **Save shelf layout**. Collections appear as one case. Changes update `shelf-layout.json` with a local backup and appear in the local collection automatically. Publishing the edited layout to the public site still requires a GitHub push.

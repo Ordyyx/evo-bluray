@@ -209,11 +209,12 @@ function renderShelves() {
   const bayWidth = (lastShelfWidth - board * (bays + 1)) / bays;
   const available = Math.max(1, bayWidth - metrics.inset * 2 - 1);
   const explicitEnds = new Set(sort.value === 'shelf' && lastPage === 'collection' ? library.shelfLayout.breakAfter : []);
+  const lastExplicitIndex = visible.reduce((last, film, index) => explicitEnds.has(film.id) ? index : last, -1);
   const physicalShelves = [];
   let group = [], physicalUsed = 0;
   for (let i = 0; i < visible.length; i++) {
     const width = caseWidth(visible[i], metrics);
-    if (group.length && physicalUsed + width + 2 > capacity + .01) {
+    if (i > lastExplicitIndex && group.length && physicalUsed + width + 2 > capacity + .01) {
       physicalShelves.push(group); group = []; physicalUsed = 0;
     }
     physicalUsed += width + (group.length ? 2 : 0);
@@ -326,6 +327,11 @@ function applyLibrary(data) {
   byId('owned-count').textContent = data.films.filter(film => film.status === 'owned' && !film.filmIds?.length).length;
   byId('wish-count').textContent = data.films.filter(film => film.status === 'wishlist' && !film.filmIds?.length).length;
   render();
+}
+if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+  const editorLink = byId('edit-shelves');
+  editorLink.hidden = false;
+  editorLink.href = `http://${location.hostname}:8787/shelves`;
 }
 loadLibrary().then(data => {
   applyLibrary(data);
