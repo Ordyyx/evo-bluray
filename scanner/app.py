@@ -95,8 +95,8 @@ def describe(job):
 
 
 def new_job(contents, filename, kind='insert'):
-    if kind not in ('insert', 'spine'):
-        raise ValueError('Choose an open-case scan or a closed-spine scan.')
+    if kind not in ('insert', 'spine', 'cover'):
+        raise ValueError('Choose an insert, front-cover or spine scan.')
     image = read_image(contents, kind)
     job = secrets.token_hex(12)
     path = JOBS / job
@@ -119,7 +119,7 @@ def home():
 @app.get('/api/config')
 def config():
     data = json.loads((ROOT / 'collection.json').read_text())
-    return jsonify(apiVersion=2, token=TOKEN, inbox=str(INBOX), films=[{'id': f['id'], 'title': f['title'], 'year': f.get('year'), 'scanned': bool(f.get('spine')), 'caseType': f.get('caseType', '')} for f in data['films']])
+    return jsonify(apiVersion=3, token=TOKEN, inbox=str(INBOX), films=[{'id': f['id'], 'title': f['title'], 'year': f.get('year'), 'scanned': bool(f.get('spine')), 'caseType': f.get('caseType', '')} for f in data['films']])
 
 
 @app.post('/api/upload')
@@ -209,7 +209,9 @@ def save(job):
         raise ValueError('Crop and straighten the insert before saving.')
     with Image.open(path / 'crop.png') as source:
         wrap = source.convert('RGB')
-    pieces = split_insert(wrap, left, right, payload.get('front', 'right'))
+    mode = payload.get('mode', 'standard')
+    cardboard = mode == 'cardboard'
+    pieces = {'cover': wrap} if cardboard else split_insert(wrap, left, right, payload.get('front', 'right'))
     with LOCK:
         collection = ROOT / 'collection.json'
         data = json.loads(collection.read_text())
@@ -217,28 +219,31 @@ def save(job):
         if not film:
             raise ValueError('Choose a film from the collection.')
         mode = payload.get('mode', 'standard')
-        if mode not in ('standard', 'steelbook'):
-            raise ValueError('Choose paper insert or SteelBook scanning mode.')
+        if mode not in ('standard', 'steelbook', 'cardboard'):
+            raise ValueError('Choose paper insert, SteelBook or cardboard-box scanning mode.')
         steelbook = mode == 'steelbook' or film.get('caseType') == 'steelbook'
+        if film.get('caseType') == 'cardboard' and not cardboard:
+            raise ValueError('Use cardboard-box mode for this case.')
+        dual = steelbook or cardboard
         spine_path = None
-        if steelbook:
+        if dual:
             spine_id = payload.get('spineJob')
-            if mode != 'steelbook' or not spine_id or spine_id == job:
-                raise ValueError('SteelBook mode requires two separate scans: the open case and the closed spine.')
+            if (steelbook and mode != 'steelbook') or not spine_id or spine_id == job:
+                raise ValueError('Two separate scans are required: the front/open case and the spine.')
             spine_path = job_path(str(spine_id))
             open_metadata = json.loads((path / 'metadata.json').read_text())
-            if open_metadata.get('kind', 'insert') != 'insert':
-                raise ValueError('Use the whole open case as scan 1.')
+            if open_metadata.get('kind', 'insert') != ('cover' if cardboard else 'insert'):
+                raise ValueError('Use a front-cover scan for cardboard boxes, or the whole open case for SteelBooks.')
             metadata = json.loads((spine_path / 'metadata.json').read_text())
             open_hash = open_metadata.get('sourceHash') or hashlib.sha256((path / open_metadata['original']).read_bytes()).hexdigest()
             spine_hash = metadata.get('sourceHash') or hashlib.sha256((spine_path / metadata['original']).read_bytes()).hexdigest()
             if open_hash == spine_hash:
-                raise ValueError('The closed spine must come from a different scan, not another crop of the open case.')
+                raise ValueError('The closed spine must come from a different scan, not another crop of the first image.')
             if metadata.get('kind') != 'spine' or not (spine_path / 'crop.png').is_file():
-                raise ValueError('Crop the separate closed-spine scan before saving the SteelBook.')
+                raise ValueError('Crop the separate spine scan before saving.')
             with Image.open(spine_path / 'crop.png') as source:
                 closed_spine = source.convert('RGB')
-            if closed_spine.width >= closed_spine.height or not .015 <= closed_spine.width / closed_spine.height <= .4:
+            if closed_spine.width >= closed_spine.height or not .015 <= closed_spine.width / closed_spine.height <= (.8 if cardboard else .4):
                 raise ValueError('Crop the complete closed spine as a tall, narrow image.')
             pieces['spine'] = closed_spine
         # Use an opaque folder name, never a client-controlled filesystem path.
@@ -247,19 +252,26 @@ def save(job):
         target.mkdir(parents=True)
         spine_size = None
         for key, bounds in [('cover', (1000, 1200)), ('back', (1000, 1200)), ('spine', (160, 1100))]:
+            if key not in pieces:
+                continue
             size = web_image(pieces[key], target / f'{key}.webp', bounds, 88)
             if key == 'spine':
                 spine_size = size
-        web_image(wrap, target / 'wrap.webp', (2200, 1300), 86)
+        if not cardboard:
+            web_image(wrap, target / 'wrap.webp', (2200, 1300), 86)
         stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + revision
         backup = BACKUPS / f'{stamp}-collection.json'
         shutil.copy2(collection, backup)
         # Keep the prior artwork references for a transparent, reversible edit.
-        old = {key: film.get(key) for key in ('poster', 'posterAspect', 'spine', 'spineAspect', 'spineSource', 'caseType', 'backCover', 'wraparound', 'coverSource')}
-        (path / f'{stamp}-saved.json').write_text(json.dumps({'film': film_id, 'previous': old, 'backup': backup.name, 'export': target.name, 'mode': mode, 'spineJob': payload.get('spineJob') if steelbook else None}, indent=2))
+        old = {key: film.get(key) for key in ('poster', 'posterAspect', 'spine', 'spineAspect', 'spineSource', 'caseType', 'spineFullHeight', 'backCover', 'wraparound', 'coverSource')}
+        (path / f'{stamp}-saved.json').write_text(json.dumps({'film': film_id, 'previous': old, 'backup': backup.name, 'export': target.name, 'mode': mode, 'spineJob': payload.get('spineJob') if dual else None}, indent=2))
         base = target.relative_to(ROOT).as_posix()
-        film.update(poster=f'{base}/cover.webp', posterAspect=round(pieces['cover'].width / pieces['cover'].height, 6), spine=f'{base}/spine.webp', backCover=f'{base}/back.webp', wraparound=f'{base}/wrap.webp', coverSource='Scanned physical insert')
+        film.update(poster=f'{base}/cover.webp', posterAspect=round(pieces['cover'].width / pieces['cover'].height, 6), spine=f'{base}/spine.webp', coverSource='Scanned physical insert')
+        if not cardboard:
+            film.update(backCover=f'{base}/back.webp', wraparound=f'{base}/wrap.webp')
         film.update(spineAspect=spine_size[0] / spine_size[1], spineSource='closed-case' if steelbook else 'insert')
+        if cardboard:
+            film.update(caseType='cardboard', spineFullHeight=True, spineSource='box-spine', coverSource='Scanned cardboard box: front cover and spine')
         if steelbook:
             film.update(caseType='steelbook', coverSource='Scanned SteelBook: open case and closed spine')
         temporary = collection.with_suffix('.json.tmp')
@@ -268,7 +280,7 @@ def save(job):
     originals = [str(path / json.loads((path / 'metadata.json').read_text())['original'])]
     if spine_path:
         originals.append(str(spine_path / json.loads((spine_path / 'metadata.json').read_text())['original']))
-    return jsonify(originals=originals, ok=True, title=film['title'], files={key: f'{base}/{key}.webp' for key in ('cover', 'spine', 'back', 'wrap')}, backup=str(backup), archive=str(path / json.loads((path / 'metadata.json').read_text())['original']))
+    return jsonify(originals=originals, ok=True, title=film['title'], files={key: f'{base}/{key}.webp' for key in (('cover', 'spine') if cardboard else ('cover', 'spine', 'back', 'wrap'))}, backup=str(backup), archive=str(path / json.loads((path / 'metadata.json').read_text())['original']))
 
 
 if __name__ == '__main__':

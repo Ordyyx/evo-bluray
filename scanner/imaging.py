@@ -18,7 +18,7 @@ def read_image(contents, kind="insert"):
             image = ImageOps.exif_transpose(source).convert('RGB')
             if max(image.size) < 200 or min(image.size) < (20 if kind == 'spine' else 200):
                 raise ValueError('This image is too small. Scan the full insert at 300 dpi or higher.')
-            if kind != 'spine' and image.height > image.width:
+            if kind == 'insert' and image.height > image.width:
                 image = image.transpose(Image.Transpose.ROTATE_90)
             return image
 
@@ -58,7 +58,7 @@ def detect(image, kind="insert"):
             corners = ordered(corners)
             lengths = [np.linalg.norm(corners[(i + 1) % 4] - corners[i]) for i in range(4)]
             ratio = max(lengths) / max(1, min(lengths))
-            if not ((3 < ratio < 40) if kind == 'spine' else (1.35 < ratio < 2.5)):
+            if not ((3 < ratio < 40) if kind == 'spine' else ((1 < ratio < 2.5) if kind == 'cover' else (1.35 < ratio < 2.5))):
                 continue
             box_area = abs(cv2.contourArea(corners))
             fill = min(1, area / max(1, box_area))
@@ -92,7 +92,7 @@ def rectify(image, points, kind="insert"):
     matrix = cv2.getPerspectiveTransform(pixels.astype(np.float32), destination)
     result = cv2.warpPerspective(np.asarray(image), matrix, (width, height), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     result = Image.fromarray(result)
-    if (kind == 'spine' and result.width > result.height) or (kind != 'spine' and result.height > result.width):
+    if (kind == 'spine' and result.width > result.height) or (kind == 'insert' and result.height > result.width):
         result = result.transpose(Image.Transpose.ROTATE_90)
     return result
 

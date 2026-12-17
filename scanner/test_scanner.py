@@ -198,6 +198,43 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(response.status_code,400)
         self.assertIn('different scan',response.get_json()['error'])
 
+    def test_cardboard_uses_whole_portrait_cover_and_separate_spine(self):
+        collection=self.root/'collection.json'
+        data=json.loads(collection.read_text())
+        data['films'][0].update(backCover='assets/existing-back.webp',wraparound='assets/existing-wrap.webp')
+        collection.write_text(json.dumps(data))
+        cover=Image.new('RGB',(600,900),'#a02a31')
+        ImageDraw.Draw(cover).rectangle((0,0,599,80),fill='#1454bd')
+        buffer=BytesIO();cover.save(buffer,'PNG');original=buffer.getvalue()
+        uploaded=self.client.post('/api/upload',data={'scan':(BytesIO(original),'front.png'),'kind':'cover'},headers=self.headers).get_json()
+        self.assertEqual(uploaded['size'],[600,900])
+        cropped=self.client.post(f"/api/jobs/{uploaded['job']}/crop",json={'corners':[[0,0],[1,0],[1,1],[0,1]]},headers=self.headers)
+        self.assertEqual(cropped.status_code,200)
+        before=collection.read_bytes()
+        payload={'film':'example','mode':'cardboard'}
+        endpoint=f"/api/jobs/{uploaded['job']}/save"
+        self.assertEqual(self.client.post(endpoint,json=payload,headers=self.headers).status_code,400)
+        self.assertEqual(collection.read_bytes(),before)
+        self.assertFalse((self.root/'assets').exists())
+        duplicate=self.client.post('/api/upload',data={'scan':(BytesIO(original),'duplicate.png'),'kind':'spine'},headers=self.headers).get_json()
+        payload['spineJob']=duplicate['job']
+        self.assertEqual(self.client.post(endpoint,json=payload,headers=self.headers).status_code,400)
+        spine,spine_bytes=self.prepare_closed_spine();payload['spineJob']=spine['job']
+        response=self.client.post(endpoint,json=payload,headers=self.headers)
+        self.assertEqual(response.status_code,200,response.get_json())
+        result=response.get_json()
+        self.assertEqual(set(result['files']),{'cover','spine'})
+        self.assertEqual([Path(p).read_bytes() for p in result['originals']],[original,spine_bytes])
+        film=json.loads(collection.read_text())['films'][0]
+        self.assertTrue(film['spineFullHeight'])
+        self.assertEqual(film['caseType'],'cardboard')
+        self.assertEqual(film['backCover'],'assets/existing-back.webp')
+        self.assertEqual(film['wraparound'],'assets/existing-wrap.webp')
+        with Image.open(self.root/film['poster']) as image:
+            self.assertAlmostEqual(image.width/image.height,600/900,delta=.01)
+            self.assertGreater(image.getpixel((image.width//2,20))[2],150)
+        self.assertEqual({p.name for p in (self.root/film['poster']).parent.iterdir()},{'cover.webp','spine.webp'})
+
     def test_reject_foreign_origins_and_missing_token(self):
         self.assertEqual(self.client.post('/api/upload').status_code,403)
         self.assertEqual(self.client.post('/api/upload',headers={'X-Scan-Token':studio.TOKEN,'Origin':'https://example.com'}).status_code,403)

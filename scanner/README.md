@@ -70,3 +70,10 @@ The front and back are exported from scan 1. The shelf spine is exported only fr
 Both original files are retained in their respective `scanner/.local/jobs/<job>/` directories. The save record links the two jobs, and the original collection artwork references are backed up. An existing open-case image can be reused: only the closed-spine image needs to be newly scanned. Do not disassemble the SteelBook for scanning.
 
 This replaces the earlier narrow-spine-plate preset. Older exported files are kept, but the shelf waits for a dedicated closed-spine image for a SteelBook. Normal paper-insert scanning remains a one-scan option. Restart Cover Studio after updating the Python source, then refresh the browser to load the new mode. Existing scan files and jobs are retained across that update.
+
+
+## Cardboard boxes: front cover and spine
+
+Choose **Cardboard box · front + spine**. Scan the front face against the glass, then crop its four corners. This whole crop is the cover; there are no fold guides. Scan the box spine separately, crop its full artwork upright, and select the collection title before saving. You can upload either image or use the watched scan folder. Both different scans must be cropped before saving.
+
+The box spine uses its actual proportions at full height, with no blue or black cap. Only the front and spine are exported as WebP; existing back-cover artwork stays unchanged. Both original images and a collection backup remain local. Refresh Cover Studio after restarting its server to see the new mode.

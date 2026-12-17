@@ -4,6 +4,9 @@ let openCrop = null, spineJob = null, spineCorners = [], spineDetected = [], spi
 let waitingForSpine = false, inboxReady = false;
 const seen = new Set();
 const steelbook = () => $('scan-mode').value === 'steelbook';
+const cardboard = () => $('scan-mode').value === 'cardboard';
+const twoScans = () => steelbook() || cardboard();
+const firstKind = () => cardboard() ? 'cover' : 'insert';
 function message(text, error = false) {
   $('notice').hidden = !text;
   $('notice').textContent = text;
@@ -17,9 +20,9 @@ async function api(path, data, form = false) {
   return result;
 }
 function saveState() {
-  const ready=Boolean(openCrop && $('film').value && (!steelbook() || spineCrop) && !saved);
+  const ready=Boolean(openCrop && $('film').value && (!twoScans() || spineCrop) && !saved);
   $('save').disabled=busy || !ready;
-  $('save-status').textContent=saved?'Artwork saved.':!openCrop?'Crop the first scan before saving.':steelbook()&&!spineCrop?'Both scans are required. Add and crop the closed spine.':!$('film').value?'Choose a film to save this artwork.':steelbook()?'Both scans ready.':'Artwork ready.';
+  $('save-status').textContent=saved?'Artwork saved.':!openCrop?'Crop the first scan before saving.':twoScans()&&!spineCrop?'Both scans are required. Add and crop the spine.':!$('film').value?'Choose a film to save this artwork.':twoScans()?'Both scans ready.':'Artwork ready.';
 }
 async function action(fn) {
   if (busy) return;
@@ -33,25 +36,42 @@ async function action(fn) {
 function clearSpine() {
   spineJob=null;spineCrop=null;spineCorners=[];spineDetected=[];
   $('spine-edit-controls').hidden=true;$('closed-spine-result').hidden=true;
-  $('spine-status').textContent='Waiting for a closed-spine scan.';
+  $('spine-status').textContent='Waiting for a spine scan.';
 }
 function updateMode() {
-  const dual=steelbook();
-  $('mode-summary').textContent=dual?'Scan 1: open case for front and back. Scan 2: closed spine. Both are required.':'One scan supplies the front, printed spine and back.';
+  const dual=twoScans();
+  $('mode-summary').textContent=dual?'Scan 1: open case for front and back. Scan 2: spine. Both are required.':'One scan supplies the front, printed spine and back.';
   $('import-title').textContent=dual?'Scan 1 · The open SteelBook':'Bring in an insert';
   $('import-instructions').textContent=dual?'Scan the outside of the fully opened SteelBook. An existing open-case scan works too: choose it from the scan folder or drop it here. The front and back come from this image.':'Remove the paper insert and lay it flat, artwork down. Leave a little space around all four edges. Use a contrasting sheet behind it if the artwork blends into the scanner lid.';
   $('open-crop-title').textContent=dual?'Crop the open case':'Find the edges';
-  $('split-title').textContent=dual?'Front and back, then the closed spine':'A cover. A spine. A perfect fit.';
+  $('split-title').textContent=dual?'Front and back, then the spine':'A cover. A spine. A perfect fit.';
   $('split-hint').textContent=dual?'Put the left guide at the end of the left panel and the right guide at the start of the right panel. The centre hinge area is discarded.':'Check the two fold lines. Case widths and print margins vary, so these are starting points.';
   $('left-fold-label').textContent=dual?'Left panel ends':'Left fold';
   $('right-fold-label').textContent=dual?'Right panel starts':'Right fold';
   $('preset-label').hidden=dual;
   $('closed-spine-step').hidden=!dual;
+  if(cardboard()) {
+    $('mode-summary').textContent='Scan 1: front cover. Scan 2: spine. Both are required.';
+    $('import-title').textContent='Scan 1 · The box front';
+    $('import-instructions').textContent='Lay the front of the cardboard box flat against the scanner glass. Leave space around its edges. The entire crop becomes the front cover.';
+    $('open-crop-title').textContent='Crop the front cover';
+    $('split-title').textContent='Front cover and box spine';
+    $('split-hint').textContent='The full first crop is your cover. Add a separate spine scan below; no fold lines or back-cover scan are needed.';
+  }
+  for(const selector of ['.split-controls','#split-editor','.sliders']) document.querySelector(selector).hidden=cardboard();
+  $('back-preview').parentElement.hidden=cardboard();
+  $('spine-step-title').textContent=cardboard()?'Scan 2 · The box spine':'Scan the spine';
+  $('spine-instructions').textContent=cardboard()?'Lay the box spine against the scanner glass. Crop its complete artwork, including the top and bottom. This becomes the full-height shelf spine, with no plastic strip.':'Close the SteelBook and scan its complete outside spine. Crop to the edges of the closed case, including its visible top and bottom.';
+  $('save-description').textContent=cardboard()?'Saves only the front cover and spine as WebP. Both original scans and a collection backup stay on this Mac. Existing back-cover artwork is kept.':'Saves the front, spine, back and full insert as WebP. Your original scans and a collection backup stay on this Mac. Existing artwork files are kept.';
   waitingForSpine=dual && Boolean(openCrop) && !spineJob;
   if (openCrop) renderSplit();
   saveState();
 }
-$('scan-mode').addEventListener('change',updateMode);
+$('scan-mode').addEventListener('change',()=>{
+  job=null;openCrop=null;saved=false;clearSpine();waitingForSpine=false;
+  $('crop-step').hidden=true;$('split-step').hidden=true;$('success').hidden=true;
+  updateMode();message('Mode changed. Add the first scan for this mode. Earlier scan files are kept.');
+});
 function setJob(result) {
   job=result.job;corners=structuredClone(result.corners);detected=structuredClone(result.corners);
   openCrop=null;saved=false;clearSpine();waitingForSpine=false;
@@ -66,14 +86,14 @@ function setSpine(result) {
   spineCrop=null;waitingForSpine=false;saved=false;
   $('spine-source').src=result.source;$('spine-status').textContent=result.message;
   $('spine-edit-controls').hidden=false;$('closed-spine-result').hidden=true;
-  drawCorners('spine');renderSplit();saveState();message('Second scan ready. Crop the complete closed spine.');
+  drawCorners('spine');renderSplit();saveState();message('Second scan ready. Crop the complete spine.');
   $('closed-spine-step').scrollIntoView({behavior:'smooth',block:'start'});
 }
-async function upload(file,kind='insert') {
+async function upload(file,kind=firstKind()) {
   if (!file) return;
-  if (kind==='insert'&&job&&!saved&&!confirm('Replace the current open scan? Its crop has not been saved to the collection.')) return;
+  if (kind!=='spine'&&job&&!saved&&!confirm('Replace the current open scan? Its crop has not been saved to the collection.')) return;
   await action(async()=>{
-    message(kind==='spine'?'Finding the closed spine…':'Finding the cover edges…');
+    message(kind==='spine'?'Finding the spine…':'Finding the cover edges…');
     const data=new FormData();data.append('scan',file);data.append('kind',kind);
     const result=await api('/api/upload',data,true);
     if(kind==='spine')setSpine(result);else setJob(result);
@@ -99,7 +119,7 @@ function drawCorners(which) {
 }
 function invalidate(which) {
   saved=false;$('success').hidden=true;
-  if(which==='spine'){spineCrop=null;$('closed-spine-result').hidden=true;$('spine-status').textContent='Crop changed. Confirm the closed spine again.';if(openCrop)renderSplit();}
+  if(which==='spine'){spineCrop=null;$('closed-spine-result').hidden=true;$('spine-status').textContent='Crop changed. Confirm the spine again.';if(openCrop)renderSplit();}
   else {openCrop=null;$('split-step').hidden=true;}
   saveState();
 }
@@ -135,22 +155,22 @@ $('crop').addEventListener('click',()=>action(async()=>{
   openCrop=await api(`/api/jobs/${job}/crop`,{corners});
   $('cropped').src=openCrop.crop;await $('cropped').decode();
   $('split-step').hidden=false;$('success').hidden=true;saved=false;
-  updateMode();renderSplit();message(steelbook()?'First scan ready. Set the front/back guides, then add the closed-spine scan.':'Crop ready. Check the front, spine and back.');
+  updateMode();renderSplit();message(cardboard()?'Front cover ready. Add and crop the separate box spine.':steelbook()?'First scan ready. Set the front/back guides, then add the spine scan.':'Crop ready. Check the front, spine and back.');
   $('split-step').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 $('crop-spine').addEventListener('click',()=>action(async()=>{
-  message('Cropping the closed spine…');
+  message('Cropping the spine…');
   const result=await api(`/api/jobs/${spineJob}/crop`,{corners:spineCorners});
   const ratio=result.size[0]/result.size[1];
-  if(ratio<.015||ratio>.4)throw new Error('Crop the complete closed spine as a tall, narrow image. Check the four corners.');
+  if(ratio<.015||ratio>(cardboard()?.8:.4))throw new Error('Crop the complete spine as a tall, narrow image. Check the four corners.');
   $('closed-spine-result').src=result.crop;await $('closed-spine-result').decode();
   spineCrop=result;$('closed-spine-result').hidden=false;
   $('spine-status').textContent='Closed-spine crop ready. Both original scans are kept.';
   renderSplit();message('Both scans ready. Check the artwork previews and choose the film.');
 }));
-$('await-spine').addEventListener('click',()=>{clearSpine();waitingForSpine=true;saved=false;if(openCrop)renderSplit();saveState();$('spine-status').textContent='Waiting for the next image from Image Capture. It will be attached as the closed spine.';message('The next new scan will be used as the closed spine.');});
+$('await-spine').addEventListener('click',()=>{clearSpine();waitingForSpine=true;saved=false;if(openCrop)renderSplit();saveState();$('spine-status').textContent='Waiting for the next image from Image Capture. It will be attached as the spine.';message('The next new scan will be used as the spine.');});
 $('import-spine').addEventListener('click',()=>action(async()=>{
-  if(!$('spine-inbox-file').value)throw new Error('Choose the closed-spine scan from the folder first.');
+  if(!$('spine-inbox-file').value)throw new Error('Choose the spine scan from the folder first.');
   setSpine(await api('/api/import',{name:$('spine-inbox-file').value,kind:'spine'}));
 }));
 function paint(canvas,img,start=0,end=1) {
@@ -169,9 +189,10 @@ function renderSplit() {
   const front=$('front-side').value;
   $('left-label').textContent=front==='left'?'FRONT':'BACK';$('right-label').textContent=front==='right'?'FRONT':'BACK';
   const img=$('cropped');if(!img.naturalWidth||left>=right)return;
-  paint($('front-preview'),img,...(front==='right'?[right/100,1]:[0,left/100]));
+  if(cardboard())paint($('front-preview'),img);
+  else paint($('front-preview'),img,...(front==='right'?[right/100,1]:[0,left/100]));
   paint($('back-preview'),img,...(front==='right'?[0,left/100]:[right/100,1]));
-  if(steelbook()) {
+  if(twoScans()) {
     if(spineCrop)paint($('spine-preview'),$('closed-spine-result'));
     else {const canvas=$('spine-preview');canvas.width=24;canvas.height=300;canvas.getContext('2d').clearRect(0,0,24,300);}
   } else paint($('spine-preview'),img,left/100,right/100);
@@ -193,18 +214,18 @@ function filmOptions() {
 $('film-search').addEventListener('input',filmOptions);
 $('film').addEventListener('change',()=>{
   const film=films.find(f=>f.id===$('film').value);
-  if(film?.caseType==='steelbook'){$('scan-mode').value='steelbook';updateMode();}
+  if(['steelbook','cardboard'].includes(film?.caseType)&&$('scan-mode').value!==film.caseType){$('scan-mode').value=film.caseType;$('scan-mode').dispatchEvent(new Event('change'));}
   saveState();
 });
 $('save').addEventListener('click',()=>action(async()=>{
   if(!$('film').value)throw new Error('Choose the film before saving.');
   if(saved)throw new Error('This artwork is already saved.');
-  if(steelbook()&&!spineCrop)throw new Error('Add and crop the closed-spine scan before saving.');
+  if(twoScans()&&!spineCrop)throw new Error('Add and crop the spine scan before saving.');
   message('Saving artwork and keeping both originals…');
-  const result=await api(`/api/jobs/${job}/save`,{film:$('film').value,left:Number($('split-left').value)/100,right:Number($('split-right').value)/100,front:$('front-side').value,mode:$('scan-mode').value,spineJob:steelbook()?spineJob:null});
+  const result=await api(`/api/jobs/${job}/save`,{film:$('film').value,left:Number($('split-left').value)/100,right:Number($('split-right').value)/100,front:$('front-side').value,mode:$('scan-mode').value,spineJob:twoScans()?spineJob:null});
   saved=true;films.find(f=>f.id===$('film').value).scanned=true;
   $('success-title').textContent=`${result.title}, on the shelf.`;
-  $('saved-files').textContent=steelbook()?'Saved front and back from the open case, and the shelf spine from the separate closed-case scan.':'Front cover, spine, back cover and full insert saved.';
+  $('saved-files').textContent=cardboard()?'Saved the complete front cover and separate full-height box spine. Both originals are kept.':steelbook()?'Saved front and back from the open case, and the shelf spine from the separate closed-case scan.':'Front cover, spine, back cover and full insert saved.';
   $('backup-path').textContent=`Collection backup: ${result.backup}`;
   $('success').hidden=false;$('success').scrollIntoView({behavior:'smooth',block:'start'});message('Artwork saved to the collection.');
 }));
@@ -221,7 +242,7 @@ async function pollInbox() {
       const button=document.createElement('button');button.type='button';button.className='inbox-file';button.textContent=`↳ ${file.name}`;
       button.addEventListener('click',async()=>{
         if(job&&!saved&&!confirm('Replace the current open scan?'))return;
-        await action(async()=>setJob(await api('/api/import',{name:file.name,kind:'insert'})));
+        await action(async()=>setJob(await api('/api/import',{name:file.name,kind:firstKind()})));
       });return button;
     }));
     const selected=$('spine-inbox-file').value;
@@ -229,17 +250,17 @@ async function pollInbox() {
     if(result.files.some(file=>file.name===selected))$('spine-inbox-file').value=selected;
     const fresh=result.files.filter(file=>!seen.has(file.key));result.files.forEach(file=>seen.add(file.key));
     if(inboxReady&&$('watch').checked&&fresh.length) {
-      if(steelbook()&&waitingForSpine)await action(async()=>setSpine(await api('/api/import',{name:fresh[0].name,kind:'spine'})));
-      else if(!job)await action(async()=>setJob(await api('/api/import',{name:fresh[0].name,kind:'insert'})));
+      if(twoScans()&&waitingForSpine)await action(async()=>setSpine(await api('/api/import',{name:fresh[0].name,kind:'spine'})));
+      else if(!job)await action(async()=>setJob(await api('/api/import',{name:fresh[0].name,kind:firstKind()})));
     }
     inboxReady=true;
   } catch { /* Keep the current crops if the server is briefly unavailable. */ }
 }
 try {
   const config=await api('/api/config');token=config.token;films=config.films.sort((a,b)=>a.title.localeCompare(b.title)||a.year-b.year);
-  if(config.apiVersion!==2)throw new Error('Restart Cover Studio to enable the two-scan SteelBook workflow. Existing scan files are kept.');
+  if(config.apiVersion!==3)throw new Error('Restart Cover Studio to enable cardboard-box scanning. Existing scan files are kept.');
   const params=new URLSearchParams(location.search);
-  if(params.get('mode')==='steelbook')$('scan-mode').value='steelbook';
+  if(['steelbook','cardboard'].includes(params.get('mode')))$('scan-mode').value=params.get('mode');
   $('inbox-path').textContent=config.inbox;filmOptions();
   if(films.some(f=>f.id===params.get('film')))$('film').value=params.get('film');
   updateMode();await pollInbox();setInterval(pollInbox,5000);
