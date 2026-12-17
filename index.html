@@ -4,38 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181b17">
-  <meta name="description" content="A shelf full of favourites. Explore Evo’s physical Blu-ray and 4K collection, one spine at a time.">
-  <title>Evo — On the shelf</title>
+  <meta name="description" content="Browse the film collection and find each title’s shelf and case number.">
+  <title>Film collection</title>
   <link rel="icon" href="assets/disc.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=case-colours-1">
-  <script type="module" src="library.js?v=case-colours-1"></script>
+  <link rel="stylesheet" href="style.css?v=collection-page-1">
+  <script type="module" src="library.js?v=collection-page-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#library">Skip to the shelf</a>
-  <header class="topbar">
-    <a class="brand" href="#collection" aria-label="Evo collection">evo<span class="brand-dot">.</span><span class="brand-caption">ON THE SHELF</span></a>
-    <nav aria-label="Collection"><a href="#collection" data-route="collection">Collection <span id="owned-count"></span></a><a href="#wishlist" data-route="wishlist">Wishlist <span id="wish-count"></span></a></nav>
-    <span class="header-note"><i></i> A physical film collection</span>
-  </header>
-  <main id="library">
-    <section class="intro" aria-labelledby="collection-title">
-      <div><p class="eyebrow">COLLECTED, NOT STREAMED</p><h1 id="collection-title">My kind of cinema<span>.</span></h1><p id="intro-copy" class="intro-copy">A shelf full of favourites. Pull something out.</p></div>
-      <div id="stats" class="stats" aria-label="Collection statistics"></div>
-    </section>
+  <main id="library" class="collection-page">
+    <h1 id="collection-title" class="sr-only">Film collection</h1>
+    <div id="stats" class="stats collection-stats" aria-label="Collection statistics"></div>
     <section class="collection" aria-label="Film shelf">
-      <div class="toolbar">
-        <div class="format-filters" role="group" aria-label="Filter by format"><button type="button" data-format="" aria-pressed="true">All cases <span id="all-count"></span></button><button type="button" data-format="4K UHD" aria-pressed="false">4K Ultra HD</button><button type="button" data-format="Blu-ray" aria-pressed="false">Blu-ray</button></div>
-        <label class="search"><span id="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Find a film…" aria-label="Search films"></label>
-      </div>
-      <div class="shelf-toolbar"><div class="shelf-caption"><span class="status-dot"></span><span id="result-count" role="status" aria-live="polite">Opening the collection…</span><span class="shelf-tip">Select a spine to take a closer look</span></div><div class="selects"><label><span class="sr-only">Filter by genre</span><select id="genre"><option value="">All genres</option></select></label><label><span class="sr-only">Sort films</span><select id="sort"><option value="shelf">Shelf order</option><option value="title">Title A–Z</option><option value="year">Newest releases</option><option value="added">Recently added</option><option value="runtime">Longest first</option></select></label></div></div>
-      <a id="edit-shelves" class="text-button" href="http://127.0.0.1:8787/shelves" target="_blank" rel="noopener" hidden>Choose where each shelf ends ↗</a>
-      <a id="add-movie-link" class="text-button" href="http://127.0.0.1:8787/movies" target="_blank" rel="noopener" hidden>Add a movie ↗</a>
+      <label class="search collection-search"><span id="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Search films or collections" aria-label="Search films" autocomplete="off"></label>
+      <p id="result-count" class="search-count" role="status" aria-live="polite">Loading collection…</p>
+      <div id="search-results" class="search-results" hidden></div>
       <div id="shelves" class="shelves" aria-label="Browse film spines" aria-busy="true"></div>
-      <div id="empty" class="empty" hidden><span class="empty-disc" aria-hidden="true">◎</span><h2 id="empty-title">Nothing on this shelf.</h2><p id="empty-copy">Try another title or give those filters a little more room.</p><button id="reset" class="text-button" type="button">Clear filters ↗</button></div>
-      <noscript><p class="empty">Enable JavaScript to browse the shelf. You can also <a href="collection.json">view the collection file</a>.</p></noscript>
+      <div id="empty" class="empty" hidden><h2 id="empty-title">No matches</h2><p id="empty-copy">Try a different title or clear the filters.</p><button id="reset" class="text-button" type="button">Clear search and filters</button></div>
+      <noscript><p>Enable JavaScript to browse, or <a href="collection.json">view the collection file</a>.</p></noscript>
     </section>
+    <div class="collection-options">
+      <nav aria-label="Collection"><a href="#collection" data-route="collection">Collection <span id="owned-count"></span></a><a href="#wishlist" data-route="wishlist">Wishlist <span id="wish-count"></span></a></nav>
+      <details class="browse-options"><summary>Filters and sorting</summary><div class="options-body"><div class="format-filters" role="group" aria-label="Filter by format"><button type="button" data-format="" aria-pressed="true">All cases <span id="all-count"></span></button><button type="button" data-format="4K UHD" aria-pressed="false">4K Ultra HD</button><button type="button" data-format="Blu-ray" aria-pressed="false">Blu-ray</button></div><label>Genre <select id="genre"><option value="">All genres</option></select></label><label>Sort <select id="sort"><option value="shelf">Shelf order</option><option value="title">Title A–Z</option><option value="year">Newest releases</option><option value="added">Recently added</option><option value="runtime">Longest first</option></select></label></div></details>
+      <div class="local-tools"><a id="edit-shelves" href="http://127.0.0.1:8787/shelves" target="_blank" rel="noopener" hidden>Arrange shelves</a><a id="add-movie-link" href="http://127.0.0.1:8787/movies" target="_blank" rel="noopener" hidden>Add a movie</a></div>
+    </div>
   </main>
-  <footer><span class="footer-brand">evo.</span><span>Good films deserve a place on the shelf.</span><span class="footer-note">Blu-ray & 4K Ultra HD · A personal collection</span></footer>
   <dialog id="film-dialog" aria-labelledby="detail-title"><button type="button" class="dialog-close" aria-label="Put film back on the shelf">×</button><div id="detail"></div><div class="detail-navigation"><button id="previous" type="button">← Previous film</button><span id="detail-position"></span><button id="next" type="button">Next film →</button></div></dialog>
 </body>
 </html>

@@ -1,4 +1,20 @@
 // Physical cases are separate from the movie records they contain.
+export function buildShelfLocations(entries, layout) {
+  const cases = entries.filter(entry => entry.status === 'owned').slice().sort((a,b) => (a.shelfOrder ?? Infinity) - (b.shelfOrder ?? Infinity));
+  const ends = new Set(layout.breakAfter);
+  const lastMapped = cases.reduce((last, entry, i) => ends.has(entry.id) ? i : last, -1);
+  const locations = new Map();
+  let shelf = 1, position = 0;
+  for (const [index, entry] of cases.entries()) {
+    if (index > lastMapped && position >= layout.standardCasesPerShelf) { shelf++; position = 0; }
+    const location = { shelf, case: ++position, overall: index + 1, estimated: index > lastMapped };
+    locations.set(entry.id, location);
+    for (const member of entry.members || []) locations.set(member.id, location);
+    if (ends.has(entry.id)) { shelf++; position = 0; }
+  }
+  return locations;
+}
+
 export function buildShelfEntries(films) {
   const byId = new Map(films.map(film => [film.id, film]));
   const contained = new Set(films.flatMap(film => film.filmIds || []));

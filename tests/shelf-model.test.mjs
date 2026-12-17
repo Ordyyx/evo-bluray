@@ -1,12 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { buildShelfEntries, matchesEntry } from '../shelf-model.mjs';
+import { buildShelfEntries, buildShelfLocations, matchesEntry } from '../shelf-model.mjs';
 
 const data = JSON.parse(await readFile(new URL('../collection.json', import.meta.url)));
 const entries = buildShelfEntries(data.films);
 const box = entries.find(entry => entry.id === 'conjuring-7-movie-collection');
 const expected = ['The Nun', 'Annabelle: Creation', 'The Nun II', 'Annabelle', 'The Conjuring', 'Annabelle Comes Home', 'The Conjuring 2'];
+
+test('physical shelf and case numbers include collections and remain independent of search', () => {
+  const layout={breakAfter:['media-036','media-002','media-066'],standardCasesPerShelf:11};
+  const locations=buildShelfLocations(entries,layout);
+  assert.equal(locations.get('media-036').shelf,1);
+  assert.equal(locations.get('media-036').case,10);
+  assert.equal(locations.get(box.id).shelf,2);
+  assert.equal(locations.get(box.id).case,1);
+  for (const member of box.members) assert.deepEqual(locations.get(member.id),locations.get(box.id));
+  assert.equal(locations.get('media-002').shelf,2);
+  assert.equal(locations.get('media-002').case,10);
+  const matches=entries.filter(entry=>matchesEntry(entry,'annabelle'));
+  assert.equal(matches.length,1);
+  assert.equal(locations.get(matches[0].id).shelf,2);
+  assert.equal(locations.get(matches[0].id).case,1);
+  assert.equal(locations.get('media-003').estimated,false);
+  assert.equal(locations.get('gavin-stacey-complete-collection').estimated,true);
+});
 
 test('one physical case contains the seven movies in the requested order', () => {
   assert.deepEqual(box.members.map(film => film.title), expected);

@@ -1,6 +1,6 @@
-# Evo — On the shelf
+# Film collection
 
-A physical Blu-ray collection for the web. Browse coloured disc spines, select a title to reveal its cover, and explore the collection or wishlist. Shelf bays hold approximately eleven standard 14 mm cases, and regroup to fit phones, tablets and desktops. Scanned spines determine their own widths from the image proportions; scans are displayed without stretching or cropping. On phones, each physical shelf stays together in a compact row that scrolls sideways when needed. The collection includes 156 owned titles across 108 physical cases and 31 wishlist entries. Title logos are cached locally from Apple TV; the remaining spines use readable typography.
+A physical Blu-ray collection for the web. The page starts with collection counts and search, followed by the cabinet, without a brand header or promotional copy. Browse coloured disc spines, select a title to reveal its cover, and explore the collection or wishlist. Shelf bays hold approximately eleven standard 14 mm cases, and regroup to fit phones, tablets and desktops. Scanned spines determine their own widths from the image proportions; scans are displayed without stretching or cropping. On phones, each physical shelf stays together in a compact row that scrolls sideways when needed. The collection includes 156 owned titles across 108 physical cases and 31 wishlist entries. Title logos are cached locally from Apple TV; the remaining spines use readable typography.
 
 ## Preview
 
@@ -15,8 +15,8 @@ Open http://127.0.0.1:8765. Use a local server rather than opening `index.html` 
 ## Browsing
 
 - Select a spine to show its cover, release year, runtime, UK certificate, formats and available collection metadata.
-- Search by title, year, genre, franchise, box set, edition or format. Combine search with the format and genre filters.
-- Switch between collection and wishlist. Sort by physical shelf order, title, release year, recent additions or runtime.
+- Search by title, year, genre, franchise, box set, edition or format. Results show the physical shelf and case number, including titles inside collection cases. Search dims non-matches without rearranging the shelves; “Show on shelf” scrolls to the real case.
+- Collection/wishlist navigation and optional format, genre and sort controls sit below the cabinet. Sort by physical shelf order, title, release year, recent additions or runtime.
 - On a keyboard, Tab to a spine and press Enter. Arrow keys move between spines; left/right in the cover panel move between the filtered films. Escape closes the panel and returns focus to the selected spine.
 - Mobile keeps each physical shelf in one row, with at least 28-pixel-wide spine buttons and sideways scrolling on narrow screens. No hover interaction is required.
 

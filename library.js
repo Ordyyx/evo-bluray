@@ -1,5 +1,5 @@
 import { el, icon, posterArt, duration, formatBadges, image, loadLibrary } from './shared.js?v=fresh-scans-1';
-import { buildShelfEntries, matchesEntry, caseWidthFor } from './shelf-model.mjs?v=full-spine-1';
+import { buildShelfEntries, buildShelfLocations, matchesEntry, caseWidthFor } from './shelf-model.mjs?v=collection-page-1';
 
 const byId = id => document.getElementById(id);
 const search = byId('search');
@@ -11,6 +11,8 @@ let library;
 let format = '';
 let visible = [];
 let shelfEntries = [];
+let shelfLocations = new Map();
+let matchingIds = null;
 let activeCase = null;
 let selectedMovieId;
 let selectedId;
@@ -79,10 +81,10 @@ function step(direction) {
     if (visible[index + direction]) showEntry(visible[index + direction]);
   }
 }
-function showEntry(entry) {
+function showEntry(entry, member = null) {
   selectedId = entry.id;
   activeCase = entry.members?.length ? entry : null;
-  showFilm(activeCase ? activeCase.members[0] : entry);
+  showFilm(member || (activeCase ? activeCase.members[0] : entry));
 }
 function showFilm(film) {
   selectedMovieId = film.id;
@@ -95,7 +97,7 @@ function showFilm(film) {
   const logo = image(film.logo, '', 'eager');
   if (logo) logo.className = 'detail-logo';
   const shelfEntry = activeCase || film;
-  const facts = [['On the shelf', shelfEntry.status === 'wishlist' ? 'Wishlist' : `No. ${String(shelfEntry.shelfOrder ?? index + 1).padStart(3, '0')}`], ['Genre', film.genres.join(' / ')], ['Edition', film.edition], ['Packaging', shelfEntry.caseType === 'steelbook' ? 'SteelBook' : ''], ['Box set', activeCase?.title || film.boxSet], ['IMDb', Number.isFinite(film.imdbRating) ? `${film.imdbRating.toFixed(1)} / 10` : '']].filter(([, value]) => value);
+  const facts = [['On the shelf', locationText(shelfEntry.id)], ['Genre', film.genres.join(' / ')], ['Edition', film.edition], ['Packaging', shelfEntry.caseType === 'steelbook' ? 'SteelBook' : ''], ['Box set', activeCase?.title || film.boxSet], ['IMDb', Number.isFinite(film.imdbRating) ? `${film.imdbRating.toFixed(1)} / 10` : '']].filter(([, value]) => value);
   let boxHeader = null;
   if (activeCase) {
     boxHeader = el('section', { class: 'box-set-header', 'aria-label': 'Titles in this case' },
@@ -151,6 +153,7 @@ function spine(film, index, metrics) {
     button.style.setProperty('--case-plastic', plasticColor(film));
   }
   const width = caseWidth(film, metrics);
+  button.classList.toggle('search-muted', Boolean(matchingIds && !matchingIds.has(film.id)));
   button.classList.toggle('full-height-spine', Boolean(film.spineFullHeight));
   button.style.setProperty('--case-width', `${width}px`);
   button.style.setProperty('--target-width', `${Math.max(metrics.target, width)}px`);
@@ -285,6 +288,31 @@ function renderShelves() {
   shelves.setAttribute('aria-busy', 'false');
   if (focusId) byId(focusId)?.focus({ preventScroll: true });
 }
+function locationText(id) {
+  const location = shelfLocations.get(id);
+  return location ? `Shelf ${location.shelf} · Case ${location.case}` : 'Wishlist';
+}
+function renderSearchResults(matches, query) {
+  const results = byId('search-results');
+  results.hidden = !query || !matches.length;
+  results.replaceChildren(...(query ? matches.map(entry => {
+    const members = entry.members?.filter(member => matchesEntry(member, query)) || [];
+    const member = members.length === 1 ? members[0] : null;
+    const open = el('button', { type: 'button', class: 'search-result-title', id: `result-${entry.id}` },
+      el('span', {}, member?.title || entry.title),
+      el('small', {}, member ? entry.title : entry.year || (entry.members ? `${entry.members.length} titles` : '')));
+    open.addEventListener('click', () => { showEntry(entry, member); returnFocusId = open.id; });
+    const location = shelfLocations.get(entry.id);
+    const position = location ? el('button', { type:'button', class:'search-result-location', 'aria-label':`Show ${entry.title} on shelf ${location.shelf}, case ${location.case}` }, locationText(entry.id), el('small', {}, location.estimated ? 'Estimated · Show on shelf' : 'Show on shelf')) : el('span', { class:'search-result-location' }, 'Wishlist');
+    if (location) position.addEventListener('click', () => {
+      sort.value = 'shelf'; genre.value = ''; format = ''; render();
+      const target = byId(`spine-${entry.id}`);
+      target?.focus({ preventScroll:true });
+      target?.scrollIntoView({ behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'center', inline:'center' });
+    });
+    return el('div', { class:'search-result' }, open, position);
+  }) : []));
+}
 function render() {
   if (!library) return;
   const [route, encodedGenre] = location.hash.slice(1).split('/');
@@ -302,7 +330,9 @@ function render() {
   } else if (!encodedGenre) delete genre.dataset.route;
   const base = shelfEntries.filter(film => film.status === (page === 'wishlist' ? 'wishlist' : 'owned'));
   const query = search.value.trim().toLocaleLowerCase();
-  visible = base.filter(film => (!format || film.formats.includes(format)) && (!genre.value || film.genres.includes(genre.value)) && matchesEntry(film, query));
+  visible = base.filter(film => (!format || film.formats.includes(format)) && (!genre.value || film.genres.includes(genre.value)));
+  const matches = visible.filter(film => matchesEntry(film, query));
+  matchingIds = query ? new Set(matches.map(film => film.id)) : null;
   const orders = {
     shelf: (a, b) => (a.shelfOrder ?? Infinity) - (b.shelfOrder ?? Infinity),
     title: (a, b) => a.title.localeCompare(b.title),
@@ -316,13 +346,15 @@ function render() {
     else link.removeAttribute('aria-current');
   }
   for (const button of document.querySelectorAll('[data-format]')) button.setAttribute('aria-pressed', String(button.dataset.format === format));
-  byId('collection-title').replaceChildren(page === 'wishlist' ? 'Room for a few more' : 'My kind of cinema', el('span', {}, '.'));
-  byId('intro-copy').textContent = page === 'wishlist' ? 'The next additions. A little space worth saving.' : 'A shelf full of favourites. Pull something out.';
+  byId('collection-title').textContent = page === 'wishlist' ? 'Film wishlist' : 'Film collection';
   const titleCount = base.reduce((sum, entry) => sum + (entry.members?.length || 1), 0);
-  byId('stats').replaceChildren(...[[titleCount, page === 'wishlist' ? 'ON THE LIST' : 'TITLES'], ...(page === 'collection' ? [[base.length, 'CASES ON SHELF']] : []), [base.filter(film => film.formats.includes('4K UHD')).length, 'IN 4K ULTRA HD']].map(([value, label]) => el('div', {}, el('strong', {}, value), el('span', {}, label))));
+  byId('stats').replaceChildren(...[[titleCount, page === 'wishlist' ? 'Wishlist titles' : 'Films & series'], ...(page === 'collection' ? [[base.length, 'Cases']] : []), [base.filter(film => film.formats.includes('4K UHD')).length, '4K cases']].map(([value, label]) => el('div', {}, el('strong', {}, value), el('span', {}, label))));
   byId('all-count').textContent = base.length;
-  byId('result-count').textContent = `${visible.length} ${visible.length === 1 ? 'case' : 'cases'}${visible.length !== base.length ? ` of ${base.length}` : ''}`;
-  byId('empty').hidden = visible.length > 0;
+  byId('result-count').textContent = query ? `${matches.length} ${matches.length === 1 ? 'matching case' : 'matching cases'}` : '';
+  byId('result-count').hidden = !query;
+  byId('empty').hidden = matches.length > 0;
+  shelves.hidden = !matches.length;
+  renderSearchResults(matches, query);
   renderShelves();
 }
 new ResizeObserver(() => {
@@ -331,6 +363,7 @@ new ResizeObserver(() => {
 function applyLibrary(data) {
   library = data;
   shelfEntries = buildShelfEntries(data.films);
+  shelfLocations = buildShelfLocations(shelfEntries, data.shelfLayout);
   if (lastPage) {
     const selectedGenre = genre.value;
     const names = [...new Set(shelfEntries.filter(film => film.status === (lastPage === 'wishlist' ? 'wishlist' : 'owned')).flatMap(film => film.genres))].sort();
