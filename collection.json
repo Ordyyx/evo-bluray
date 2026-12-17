@@ -4150,7 +4150,8 @@
       "imdbRating": 7,
       "spineColor": "#121918",
       "logo": "assets/logos/media-140.webp",
-      "artworkSource": "https://tv.apple.com/gb/movie/pearl/umc.cmc.75j73kjmgv3th4uw9nrotobyq"
+      "artworkSource": "https://tv.apple.com/gb/movie/pearl/umc.cmc.75j73kjmgv3th4uw9nrotobyq",
+      "caseColor": "#9b1828"
     },
     {
       "id": "media-126",

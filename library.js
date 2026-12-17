@@ -37,6 +37,9 @@ function shelfMetrics() {
 function caseWidth(film, metrics) {
   return caseWidthFor(film, metrics, spineRatios.get(film.spine));
 }
+function plasticColor(film) {
+  return /^#[0-9a-f]{6}$/i.test(film.caseColor) ? film.caseColor : '';
+}
 let lastPage;
 let returnFocusId;
 
@@ -111,7 +114,7 @@ function showFilm(film) {
   dialog.classList.toggle('box-set-dialog', Boolean(activeCase));
   dialog.setAttribute('aria-labelledby', activeCase ? 'box-set-title' : 'detail-title');
   byId('detail').replaceChildren(...[boxHeader, el('div', { class: 'detail-layout' },
-    el('div', { class: `cover-stage ${film.formats.includes('4K UHD') ? 'is-uhd' : ''} ${film.caseType === 'steelbook' ? 'is-steelbook' : ''}` },
+    el('div', { class: `cover-stage ${film.formats.includes('4K UHD') ? 'is-uhd' : ''} ${film.caseType === 'steelbook' ? 'is-steelbook' : ''} ${plasticColor(film) ? 'custom-case' : ''}`, style: plasticColor(film) ? `--case-plastic:${plasticColor(film)}` : null },
       el('span', { class: 'case-top', 'aria-hidden': 'true' }, film.formats.includes('4K UHD') ? '4K ULTRA HD' : 'Blu-ray Disc'), posterArt(film, true), el('span', { class: 'case-bottom', 'aria-hidden': 'true' })),
     el('div', { class: 'detail-copy' }, el('p', { class: 'eyebrow' }, activeCase ? `${itemWord.toUpperCase()} ${index + 1} OF ${sequence.length}` : film.status === 'wishlist' ? 'ON THE WISHLIST' : 'FROM THE COLLECTION'), logo,
       el('h2', { id: 'detail-title', tabindex: '-1' }, film.title), el('p', { class: 'detail-meta' }, meta), formatBadges(film),
@@ -143,6 +146,10 @@ function spine(film, index, metrics) {
   const button = el('button', { type: 'button', id: `spine-${film.id}`, class: `spine ${uhd ? 'uhd' : 'bluray'} ${film.caseType === 'steelbook' ? 'steelbook' : ''}`, 'aria-label': `${film.title}${film.year ? `, ${film.year}` : ''}, ${film.formats.join(' and ')}. ${film.members ? `View ${film.members.length} ${memberWord}` : 'View cover'}`, 'aria-haspopup': 'dialog', title: film.members ? `${film.title} · ${film.members.length} ${memberWord}` : `${film.title} (${film.year || '—'})` });
   // Collection-derived colours stay useful even when a title has no logo.
   button.style.setProperty('--spine-color', /^#[0-9a-f]{6}$/i.test(film.spineColor) ? film.spineColor : '#303b3a');
+  if (plasticColor(film)) {
+    button.classList.add('custom-case');
+    button.style.setProperty('--case-plastic', plasticColor(film));
+  }
   const width = caseWidth(film, metrics);
   button.classList.toggle('full-height-spine', Boolean(film.spineFullHeight));
   button.style.setProperty('--case-width', `${width}px`);
