@@ -90,7 +90,9 @@ function checkLibrary(data) {
 }
 
 export async function loadLibrary() {
-  const [response, layoutResponse] = await Promise.all([fetch('collection.json'), fetch('shelf-layout.json')]);
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const options = { cache: local ? 'no-store' : 'no-cache' };
+  const [response, layoutResponse] = await Promise.all([fetch('collection.json', options), fetch('shelf-layout.json', options)]);
   if (!response.ok) throw new Error(`The collection could not be loaded (HTTP ${response.status}).`);
   if (!layoutResponse.ok) throw new Error('The shelf layout could not be loaded.');
   const data = checkLibrary(await response.json());

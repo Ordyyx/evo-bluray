@@ -1,4 +1,4 @@
-import { el, icon, posterArt, duration, formatBadges, image, loadLibrary } from './shared.js?v=case-tops-1';
+import { el, icon, posterArt, duration, formatBadges, image, loadLibrary } from './shared.js?v=fresh-scans-1';
 import { buildShelfEntries, matchesEntry, caseWidthFor } from './shelf-model.mjs?v=full-spine-1';
 
 const byId = id => document.getElementById(id);
@@ -320,12 +320,34 @@ function render() {
 new ResizeObserver(() => {
   if (shelves.clientWidth !== lastShelfWidth) queueShelfLayout();
 }).observe(shelves);
-loadLibrary().then(data => {
+function applyLibrary(data) {
   library = data;
   shelfEntries = buildShelfEntries(data.films);
   byId('owned-count').textContent = data.films.filter(film => film.status === 'owned' && !film.filmIds?.length).length;
   byId('wish-count').textContent = data.films.filter(film => film.status === 'wishlist' && !film.filmIds?.length).length;
   render();
+}
+loadLibrary().then(data => {
+  applyLibrary(data);
+  if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+    let snapshot = JSON.stringify(data), refreshing = false;
+    async function refreshLocalScans() {
+      if (refreshing || document.hidden || dialog.open) return;
+      refreshing = true;
+      try {
+        const updated = await loadLibrary();
+        const nextSnapshot = JSON.stringify(updated);
+        if (nextSnapshot !== snapshot && !dialog.open) {
+          applyLibrary(updated);
+          snapshot = nextSnapshot;
+        }
+      } catch { /* Keep the current shelf if the local server is temporarily unavailable. */ }
+      finally { refreshing = false; }
+    }
+    setInterval(refreshLocalScans, 5000);
+    addEventListener('focus', refreshLocalScans);
+    document.addEventListener('visibilitychange', refreshLocalScans);
+  }
 }).catch(error => {
   shelves.setAttribute('aria-busy', 'false');
   byId('empty').hidden = false;
