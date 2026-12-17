@@ -1302,3 +1302,9 @@ dialog::backdrop {
 .cabinet-frame { min-width:0; }
 .spine-row { overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#626456 #151710; height:calc(var(--case-height) + 10px); padding-bottom:10px; }
 .spine-row>li { height:var(--case-height); }
+
+/* Touch screens need narrow case targets too, including unfolded phones. */
+@media(max-width:1024px), (pointer:coarse) {
+  .shelves { --minimum-target:24px; }
+  .spine-row { justify-content:flex-start; gap:2px; }
+}
