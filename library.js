@@ -217,7 +217,6 @@ function renderShelves() {
   shelfBays = bays;
   shelves.style.setProperty('--shelf-bays', bays);
   const bayWidth = (lastShelfWidth - board * (bays + 1)) / bays;
-  const available = Math.max(1, bayWidth - metrics.inset * 2 - 1);
   const explicitEnds = new Set(sort.value === 'shelf' && lastPage === 'collection' ? library.shelfLayout.breakAfter : []);
   const lastExplicitIndex = visible.reduce((last, film, index) => explicitEnds.has(film.id) ? index : last, -1);
   const physicalShelves = [];
@@ -234,25 +233,7 @@ function renderShelves() {
     }
   }
   if (group.length) physicalShelves.push(group);
-  shelfRows = [];
-  const labels = [];
-  for (const [shelfIndex, indices] of physicalShelves.entries()) {
-    const parts = [];
-    let row = [], used = 0;
-    for (const i of indices) {
-      const width = Math.max(metrics.target, caseWidth(visible[i], metrics));
-      if (!mobile && row.length && used + width + 2 > available + .01) {
-        parts.push(row); row = []; used = 0;
-      }
-      used += width + (row.length ? 2 : 0);
-      row.push(i);
-    }
-    if (row.length) parts.push(row);
-    for (const [partIndex, part] of parts.entries()) {
-      shelfRows.push(part);
-      labels.push({ number: shelfIndex + 1, part: partIndex + 1, total: parts.length });
-    }
-  }
+  shelfRows = physicalShelves;
   bays = Math.min(bays, Math.max(1, shelfRows.length));
   shelfBays = bays;
   shelves.style.setProperty('--shelf-bays', bays);
@@ -262,12 +243,12 @@ function renderShelves() {
     columnWidths[rowIndex % bays] = Math.max(columnWidths[rowIndex % bays], Math.ceil(width));
   }
   // Keep both bays the same width; spare room is shared between cases in CSS.
-  columnWidths.fill(Math.max(...columnWidths));
+  columnWidths.fill(Math.min(Math.max(...columnWidths), Math.floor(bayWidth)));
   if (mobile) columnWidths.fill(Math.floor(bayWidth));
   const rowElements = shelfRows.map((indices, rowIndex) => {
-    const row = el('section', { class: 'shelf-row', 'aria-label': `Shelf ${labels[rowIndex].number}${labels[rowIndex].total > 1 ? `, part ${labels[rowIndex].part} of ${labels[rowIndex].total}` : ''}` },
+    const row = el('section', { class: 'shelf-row', 'aria-label': `Shelf ${rowIndex + 1}` },
       el('div', { class: 'shelf-row-label' },
-        el('span', {}, `SHELF ${String(labels[rowIndex].number).padStart(2, '0')}${labels[rowIndex].total > 1 ? ` · ${labels[rowIndex].part}/${labels[rowIndex].total}` : ''}`),
+        el('span', {}, `SHELF ${String(rowIndex + 1).padStart(2, '0')}`),
         el('span', {}, `${String(indices[0] + 1).padStart(3, '0')} — ${String(indices.at(-1) + 1).padStart(3, '0')}`)),
       el('ul', { class: 'spine-row', role: 'list' }, indices.map(i => spine(visible[i], i, metrics))),
       el('div', { class: 'shelf-ledge', 'aria-hidden': 'true' }));
